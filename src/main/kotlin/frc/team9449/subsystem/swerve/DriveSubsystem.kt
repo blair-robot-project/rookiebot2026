@@ -72,10 +72,10 @@ class DriveSubsystem(
         blIO.updateInputs(inputsBL)
         brIO.updateInputs(inputsBR)
 
-        Logger.processInputs("SwerveFL", inputsFL)
-        Logger.processInputs("SwerveFR", inputsFR)
-        Logger.processInputs("SwerveBL", inputsBL)
-        Logger.processInputs("SwerveBR", inputsBR)
+        Logger.processInputs("Swerve/SwerveFL", inputsFL)
+        Logger.processInputs("Swerve/SwerveFR", inputsFR)
+        Logger.processInputs("Swerve/SwerveBL", inputsBL)
+        Logger.processInputs("Swerve/SwerveBR", inputsBR)
 
         val flDriveVolt = flDrive.calculate(inputsFL.velocityDrive)
         val frDriveVolt = frDrive.calculate(inputsFR.velocityDrive)
@@ -143,6 +143,14 @@ class DriveSubsystem(
             frTurn.setSetpoint(frAngle)
             blTurn.setSetpoint(blAngle)
             brTurn.setSetpoint(brAngle)
-            Logger.recordOutput("Module States", arrayOf(moduleStates))
+            Logger.recordOutput("Swerve/Module States", arrayOf(moduleStates))
+            val flArray = arrayOf(flVelocity,flAngle)
+            val frArray = arrayOf(frVelocity,frAngle)
+            val blArray = arrayOf(blVelocity,blAngle)
+            val brArray = arrayOf(brVelocity,brAngle)
+            val actual = arrayOf(flArray,frArray,blArray,brArray)
+
+
+
         }
 }
