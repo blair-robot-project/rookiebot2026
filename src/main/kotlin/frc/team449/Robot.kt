@@ -3,10 +3,13 @@ package frc.team449
 import com.ctre.phoenix6.SignalLogger
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
+import edu.wpi.first.math.MathUtil
 import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj.PowerDistribution
 import edu.wpi.first.wpilibj.RobotController
 import edu.wpi.first.wpilibj2.command.CommandScheduler
+import frc.team449.RobotContainer.drive
+import frc.team449.RobotContainer.driveController
 import org.littletonrobotics.junction.LogFileUtil
 import org.littletonrobotics.junction.LoggedPowerDistribution
 import org.littletonrobotics.junction.LoggedRobot
@@ -51,6 +54,11 @@ class Robot : LoggedRobot() {
 
     override fun robotInit() {
         RobotController.setBrownoutVoltage(6.3)
+        drive.setDefaultCommand(
+            drive.setModuleSpeeds(
+                { MathUtil.applyDeadband(driveController.leftY, 0.2) * Constants.DriveConstants.MAX_LINEAR_SPEED },
+                { MathUtil.applyDeadband(driveController.leftX, 0.2) * Constants.DriveConstants.MAX_LINEAR_SPEED },
+                { MathUtil.applyDeadband(driveController.rightX, 0.2) * Constants.DriveConstants.MAX_LINEAR_SPEED }))
     }
 
     override fun robotPeriodic() {
