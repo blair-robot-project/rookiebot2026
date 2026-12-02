@@ -1,28 +1,40 @@
 package frc.team9449.Manip
 
+import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
-import org.littletonrobotics.junction.AutoLog
+import frc.team9449.Constants
 import org.littletonrobotics.junction.Logger
 
-import edu.wpi.first.wpilibj2.command.Command
-
-class ManipSubsystem(private val io: ManipIO) : SubsystemBase(){
+class ManipSubsystem(private val io: ManipIO, inputs: ManipIO.ManipIOInputs) : SubsystemBase() {
     private val inputs: ManipIOInputsAutoLogged = ManipIOInputsAutoLogged()
+    private var rollerSetpoint = 0.0
 
-    override fun periodic(){
+    override fun periodic() {
         io.updateInputs(inputs)
         Logger.processInputs("Manip Inputs", inputs)
     }
 
-    fun intake(): Command =
+    fun intake(voltage: Double = Constants.ManipConstants.INTAKE_VOLTS): Command =
         startEnd(
-            {io.setRollerVolt(6.0)},
-            {io.setRollerVolt(0.0)}
+            {
+                rollerSetpoint = voltage
+                io.setRollerVolt(rollerSetpoint)
+            },
+            {
+                rollerSetpoint = Constants.ManipConstants.STOP_VOLTS
+                io.setRollerVolt(rollerSetpoint)
+            }
         )
 
-    fun outtake(): Command =
+    fun outtake(voltage: Double = Constants.ManipConstants.OUTTAKE_VOLTS): Command =
         startEnd(
-            {io.setRollerVolt(-6.0)},
-            {io.setRollerVolt(0.0)}
+            {
+                rollerSetpoint = voltage
+                io.setRollerVolt(rollerSetpoint)
+            },
+            {
+                rollerSetpoint = Constants.ManipConstants.STOP_VOLTS
+                io.setRollerVolt(rollerSetpoint)
+            }
         )
 }
