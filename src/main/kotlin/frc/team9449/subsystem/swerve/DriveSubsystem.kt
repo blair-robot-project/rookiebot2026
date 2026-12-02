@@ -1,0 +1,156 @@
+package frc.team9449.subsystem.swerve
+
+import edu.wpi.first.math.controller.PIDController
+import edu.wpi.first.math.geometry.Translation2d
+import edu.wpi.first.math.kinematics.ChassisSpeeds
+import edu.wpi.first.math.kinematics.SwerveDriveKinematics
+import edu.wpi.first.math.kinematics.SwerveModuleState
+import edu.wpi.first.wpilibj2.command.Command
+import edu.wpi.first.wpilibj2.command.SubsystemBase
+import frc.team9449.RobotConstants
+import frc.team9449.SwerveDriveConstants
+import org.littletonrobotics.junction.Logger
+import java.util.function.DoubleSupplier
+
+// Make a DriveSubsystem class with four ModuleIO's as parameters.
+class DriveSubsystem(
+    private val flIO: SwerveIO,
+    private val frIO: SwerveIO,
+    private val blIO: SwerveIO,
+    private val brIO: SwerveIO
+) : SubsystemBase() {
+    // Move to Constants
+
+    // When you initialize the class, make 4 ModuleIOInputsAutoLogged.
+    private val inputsFL: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
+    private val inputsFR: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
+    private val inputsBL: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
+    private val inputsBR: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
+
+    // see location of each wheel from Center of the car.
+    val flLocation = Translation2d(RobotConstants.ROBOT_WIDTH / 2, RobotConstants.ROBOT_LENGTH / 2)
+    val frLocation = Translation2d(-RobotConstants.ROBOT_WIDTH / 2, RobotConstants.ROBOT_LENGTH / 2)
+    val blLocation = Translation2d(RobotConstants.ROBOT_WIDTH / 2, -RobotConstants.ROBOT_LENGTH / 2)
+    val brLocation = Translation2d(-RobotConstants.ROBOT_WIDTH / 2, -RobotConstants.ROBOT_LENGTH / 2)
+
+    // enter kinematics
+    val kinematics = SwerveDriveKinematics(
+        flLocation,
+        frLocation,
+        blLocation,
+        brLocation
+    )
+
+    val flDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
+    val frDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
+    val blDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
+    val brDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
+    val flTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
+    val frTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
+    val blTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
+    val brTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
+
+    init {
+        flTurn.enableContinuousInput(-Math.PI, Math.PI)
+        flTurn.setTolerance(SwerveDriveConstants.TURN_PID_TOLERANCE)
+        frTurn.enableContinuousInput(-Math.PI, Math.PI)
+        frTurn.setTolerance(SwerveDriveConstants.TURN_PID_TOLERANCE)
+        blTurn.enableContinuousInput(-Math.PI, Math.PI)
+        blTurn.setTolerance(SwerveDriveConstants.TURN_PID_TOLERANCE)
+        brTurn.enableContinuousInput(-Math.PI, Math.PI)
+        brTurn.setTolerance(SwerveDriveConstants.TURN_PID_TOLERANCE)
+
+        flDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
+        frDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
+        blDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
+        brDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
+    }
+
+    override fun periodic() {
+        flIO.updateInputs(inputsFL)
+        frIO.updateInputs(inputsFR)
+        blIO.updateInputs(inputsBL)
+        brIO.updateInputs(inputsBR)
+
+        Logger.processInputs("Swerve/SwerveFL", inputsFL)
+        Logger.processInputs("Swerve/SwerveFR", inputsFR)
+        Logger.processInputs("Swerve/SwerveBL", inputsBL)
+        Logger.processInputs("Swerve/SwerveBR", inputsBR)
+
+        val flDriveVolt = flDrive.calculate(inputsFL.velocityDrive)
+        val frDriveVolt = frDrive.calculate(inputsFR.velocityDrive)
+        val blDriveVolt = blDrive.calculate(inputsBL.velocityDrive)
+        val brDriveVolt = brDrive.calculate(inputsBR.velocityDrive)
+
+        flIO.setDriveVolt(flDriveVolt)
+        frIO.setDriveVolt(frDriveVolt)
+        blIO.setDriveVolt(blDriveVolt)
+        brIO.setDriveVolt(brDriveVolt)
+
+        val flTurnVolt = flTurn.calculate(inputsFL.velocityTurn)
+        val frTurnVolt = frTurn.calculate(inputsFR.velocityTurn)
+        val blTurnVolt = blTurn.calculate(inputsBL.velocityTurn)
+        val brTurnVolt = brTurn.calculate(inputsBR.velocityTurn)
+
+        flIO.setTurnVolt(flTurnVolt)
+        frIO.setTurnVolt(frTurnVolt)
+        blIO.setTurnVolt(blTurnVolt)
+        brIO.setTurnVolt(brTurnVolt)
+    }
+
+    // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.
+    fun setSpeeds(
+        forward: DoubleSupplier,
+        sideways: DoubleSupplier,
+        rotation: DoubleSupplier
+    ): Command =
+        run {
+            val driveForward = forward.asDouble * RobotConstants.MAX_LINEAR_SPEED
+            val driveSideways = sideways.asDouble * RobotConstants.MAX_LINEAR_SPEED
+            val driveRotation = rotation.asDouble * RobotConstants.MAX_LINEAR_SPEED
+
+            // Use the kinematics calculator to convert this to module states.
+            val speeds = ChassisSpeeds(
+                driveForward,
+                driveSideways,
+                driveRotation
+            )
+
+            val moduleStates = kinematics.toSwerveModuleStates(speeds)
+
+            val flOptimized = SwerveModuleState.optimize(moduleStates[0], (inputsFL.angleTurn))
+            val flVelocity = flOptimized.speedMetersPerSecond * 2 * Math.PI / RobotConstants.WHEEL_DIAMETER_METERS
+            val flAngle = flOptimized.angle.radians
+
+            val frOptimized = SwerveModuleState.optimize(moduleStates[1], (inputsFR.angleTurn))
+            val frVelocity = frOptimized.speedMetersPerSecond * 2 * Math.PI / RobotConstants.WHEEL_DIAMETER_METERS
+            val frAngle = frOptimized.angle.radians
+
+            val blOptimized = SwerveModuleState.optimize(moduleStates[2], (inputsBL.angleTurn))
+            val blVelocity = blOptimized.speedMetersPerSecond * 2 * Math.PI / RobotConstants.WHEEL_DIAMETER_METERS
+            val blAngle = blOptimized.angle.radians
+
+            val brOptimized = SwerveModuleState.optimize(moduleStates[3], (inputsBR.angleTurn))
+            val brVelocity = brOptimized.speedMetersPerSecond * 2 * Math.PI / RobotConstants.WHEEL_DIAMETER_METERS
+            val brAngle = brOptimized.angle.radians
+
+            flDrive.setSetpoint(flVelocity)
+            frDrive.setSetpoint(frVelocity)
+            blDrive.setSetpoint(blVelocity)
+            brDrive.setSetpoint(brVelocity)
+
+            flTurn.setSetpoint(flAngle)
+            frTurn.setSetpoint(frAngle)
+            blTurn.setSetpoint(blAngle)
+            brTurn.setSetpoint(brAngle)
+            Logger.recordOutput("Swerve/Module States", arrayOf(moduleStates))
+            val flArray = arrayOf(flVelocity,flAngle)
+            val frArray = arrayOf(frVelocity,frAngle)
+            val blArray = arrayOf(blVelocity,blAngle)
+            val brArray = arrayOf(brVelocity,brAngle)
+            val actual = arrayOf(flArray,frArray,blArray,brArray)
+
+
+
+        }
+}
