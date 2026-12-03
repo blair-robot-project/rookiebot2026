@@ -6,7 +6,7 @@ import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.geometry.Rotation2d
 import frc.team449.subsystems.vision.VisionIO
-import frc.team9449.VisionConstants
+import frc.team9449.Constants
 import org.photonvision.PhotonCamera
 import org.photonvision.simulation.PhotonCameraSim
 import org.photonvision.simulation.SimCameraProperties
@@ -23,7 +23,7 @@ class VisionIOPhotonSim(
     private var main: VisionSystemSim = VisionSystemSim("main")
 
     init {
-        main.addAprilTags(VisionConstants.REBUILT_FIELD_LAYOUT)
+        main.addAprilTags(Constants.VisionConstants.REBUILT_FIELD_LAYOUT)
 
         val simCameraProperties: SimCameraProperties = SimCameraProperties()
         simCameraProperties.setCalibration(1280, 800, Rotation2d(99.41))
@@ -32,7 +32,7 @@ class VisionIOPhotonSim(
         simCameraProperties.setAvgLatencyMs(15.0)
         simCameraProperties.setLatencyStdDevMs(5.0)
 
-        PhotonCameraSim = PhotonCameraSim(photonCamera, simCameraProperties, VisionConstants.REBUILT_FIELD_LAYOUT)
+        PhotonCameraSim = PhotonCameraSim(photonCamera, simCameraProperties, Constants.VisionConstants.REBUILT_FIELD_LAYOUT)
         main.addCamera(PhotonCameraSim(photonCamera), Offset.minus(Pose3d()))
         }
 
