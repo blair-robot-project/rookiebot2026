@@ -13,7 +13,7 @@ import org.littletonrobotics.junction.Logger
 import java.util.function.DoubleSupplier
 
 // Make a DriveSubsystem class with four ModuleIO's as parameters.
-class DriveSubsystem(
+class SwerveSubsystem(
     private val flIO: SwerveIO,
     private val frIO: SwerveIO,
     private val blIO: SwerveIO,
