@@ -1,6 +1,5 @@
 package frc.team449.subsystems.vision
 
-import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.util.struct.Struct
@@ -12,8 +11,11 @@ interface VisionIO {
     @AutoLog
     open class VisionIOInputs {
         @JvmField var connected: Boolean = false
+
         @JvmField var latestTargetObservations: TargetObservations = TargetObservations(Rotation2d.kZero, Rotation2d.kZero)
+
         @JvmField var poseObservations: Array<PoseObservations> = emptyArray()
+
         @JvmField var tagIds = IntArray(0)
     }
     fun updateInputs(inputs: VisionIOInputs) {}
@@ -52,11 +54,9 @@ data class TargetObservations(
                 val new_Y_ROT = Rotation2d.struct.unpack(buffer)
                 return TargetObservations(new_X_ROT, new_Y_ROT)
             }
-
         }
     }
 }
-
 
 data class PoseObservations(
     val pose: Pose3d,
@@ -69,7 +69,7 @@ data class PoseObservations(
     companion object {
         @JvmField
         val struct: Struct<PoseObservations> = object : Struct<PoseObservations> {
-            override fun getTypeClass() : Class<PoseObservations> {
+            override fun getTypeClass(): Class<PoseObservations> {
                 return PoseObservations::class.java
             }
 
@@ -93,7 +93,7 @@ data class PoseObservations(
                 Pose3d.struct.pack(buffer, value.pose)
             }
 
-            override fun unpack(byteBuffer: ByteBuffer) : PoseObservations {
+            override fun unpack(byteBuffer: ByteBuffer): PoseObservations {
                 val newTimeStamp = byteBuffer.getDouble()
                 val newamgibuity = byteBuffer.getDouble()
                 val newavgTagDist = byteBuffer.getDouble()
@@ -110,4 +110,3 @@ enum class PoseObservationType {
     MEGATAG2,
     PHOTONVISION
 }
-
