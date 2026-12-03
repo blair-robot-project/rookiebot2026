@@ -6,6 +6,7 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import frc.robot.lib.BLine.FollowPath
+import frc.robot.lib.BLine.Path
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
@@ -23,12 +24,6 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         rotationController,
         crosstrackController
     ).withDefaultShouldFlip()
-
-    fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
-        chooser.addDefaultOption("Do Nothing", Commands.none())
-        chooser.addOption("2+2", twoplustwo())
-        chooser.addOption("Score 4 Oven", score4oven())
-    }
 
     fun connectToAdvantageScope() {
         FollowPath.setDoubleLoggingConsumer { value -> Logger.recordOutput(value.getFirst(), value.getSecond()) }
@@ -65,23 +60,30 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
 
         )
     }
-    private fun scorePantry() : Command {
-        // builderReset
-        // builderRegular
+    private fun scorePantry(mirror: Boolean) : Command {
+        val builderReset = builder.withPoseReset {  }
+        val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
             // align drive modules
             // score in pantry
-            // builderReset.build(Path("caleb_exit_pantry.json"))
+            builderReset.build(Path("caleb_exit_pantry.json"))
         )
     }
-    private fun scoreDepot(): Command {
-        // builderReset
-        // builderRegular
+    private fun scoreOven(mirror: Boolean): Command {
+        val builderReset = builder.withPoseReset {  }
+        val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
             // align drive modules
             // score in oven
-            // builderReset.build(Path("emily_oven.json"))
+            builderReset.build(Path("emily_oven.json"))
         )
+    }
+
+    fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
+        chooser.addDefaultOption("Do Nothing", Commands.none())
+        chooser.addOption("2+2", twoplustwo())
+        chooser.addOption("blue score oven", scoreOven(false))
+        chooser.addOption("red score oven", scoreOven(true))
     }
 }
 
