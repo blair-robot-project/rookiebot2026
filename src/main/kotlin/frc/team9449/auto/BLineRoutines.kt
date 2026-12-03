@@ -63,7 +63,7 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
             builderReset.build(Path("emily_oven.json"))
         )
     }
-    private fun (mirror: Boolean): Command {
+    private fun leaveBoxOven(mirror: Boolean): Command {
         val builderReset = builder.withPoseReset {  }
         val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
@@ -74,10 +74,11 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
     }
     fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
         chooser.addDefaultOption("Do Nothing", Commands.none())
-        chooser.addOption("Red Score Pantry", scorePantry(true))
-        chooser.addOption("Blue Score Pantry", scorePantry(false))
-        chooser.addOption("Red Score Oven", scoreOven(true))
-        chooser.addOption("Blue Score Oven", scoreOven(false))
+        chooser.addOption("Red Score Pantry", scorePantry(false))
+        chooser.addOption("Blue Score Pantry", scorePantry(true))
+        chooser.addOption("Red Score Oven", scoreOven(false))
+        chooser.addOption("Blue Score Oven", scoreOven(true))
+        chooser.addOption("Leave Box from Oven", leaveBoxOven(false))
     }
 }
 
