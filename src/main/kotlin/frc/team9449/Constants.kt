@@ -1,18 +1,19 @@
 package frc.team9449
 
+import edu.wpi.first.wpilibj.RobotBase
+
 object Constants {
     val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
-    object AutoConstants {
+    object AutoConstants
 
-    }
-    object VisionConstants {
+    object VisionConstants
 
-    }
-    object FieldConstants {
-
-    }
+    object FieldConstants
 }
+
 enum class Mode {
-    REAL, SIM, REPLAY
+    REAL,
+    SIM,
+    REPLAY
 }
