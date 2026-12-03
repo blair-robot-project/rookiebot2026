@@ -63,6 +63,15 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
             builderReset.build(Path("emily_oven.json"))
         )
     }
+    private fun (mirror: Boolean): Command {
+        val builderReset = builder.withPoseReset {  }
+        val builderRegular = builder.withShouldMirror{ mirror }
+        return Commands.sequence(
+            // align drive modules
+            // score in oven
+            builderReset.build(Path("emily_oven.json"))
+        )
+    }
     fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
         chooser.addDefaultOption("Do Nothing", Commands.none())
         chooser.addOption("Red Score Pantry", scorePantry(true))
