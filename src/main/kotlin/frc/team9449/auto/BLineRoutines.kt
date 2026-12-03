@@ -65,6 +65,15 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
 
         )
     }
+    private fun scorePantry() : Command {
+        // builderReset
+        // builderRegular
+        return Commands.sequence(
+            // align drive modules
+            // score in pantry
+            // builderReset.build(Path("caleb_exit_pantry.json"))
+        )
+    }
     private fun scoreDepot(): Command {
         // builderReset
         // builderRegular
