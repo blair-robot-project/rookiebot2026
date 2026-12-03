@@ -2,6 +2,8 @@ package frc.team9449.subsystem.swerve
 
 import edu.wpi.first.math.controller.PIDController
 import edu.wpi.first.math.geometry.Translation2d
+import edu.wpi.first.math.geometry.Pose2d
+import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics
 import edu.wpi.first.math.kinematics.SwerveModuleState
@@ -49,6 +51,9 @@ class SwerveSubsystem(
     val blTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
     val brTurn: PIDController = PIDController(SwerveDriveConstants.TURN_KP, SwerveDriveConstants.TURN_KI, SwerveDriveConstants.TURN_KD)
 
+    val pose: Pose2d
+        get() = Pose2d(Translation2d(0.0, 0.0), Rotation2d.kZero)
+
     init {
         flTurn.enableContinuousInput(-Math.PI, Math.PI)
         flTurn.setTolerance(SwerveDriveConstants.TURN_PID_TOLERANCE)
@@ -95,6 +100,8 @@ class SwerveSubsystem(
         frIO.setTurnVolt(frTurnVolt)
         blIO.setTurnVolt(blTurnVolt)
         brIO.setTurnVolt(brTurnVolt)
+
+        Logger.recordOutput("Drive/Pose", pose)
     }
 
     // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.
