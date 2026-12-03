@@ -63,12 +63,33 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
             builderReset.build(Path("emily_oven.json"))
         )
     }
+    private fun leaveBoxOven(mirror: Boolean): Command {
+        val builderReset = builder.withPoseReset {  }
+        val builderRegular = builder.withShouldMirror{ mirror }
+        return Commands.sequence(
+            builderReset.build(Path("emily_oven.json"))
+        )
+    }
+    private fun leaveBoxPantry(mirror: Boolean): Command {
+        val builderReset = builder.withPoseReset {  }
+        val builderRegular = builder.withShouldMirror{ mirror }
+        return Commands.sequence(
+            builderReset.build(Path("caleb_exit_pantry.json"))
+        )
+    }
     fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
         chooser.addDefaultOption("Do Nothing", Commands.none())
         chooser.addOption("Red Score Pantry", scorePantry(true))
         chooser.addOption("Blue Score Pantry", scorePantry(false))
         chooser.addOption("Red Score Oven", scoreOven(true))
         chooser.addOption("Blue Score Oven", scoreOven(false))
+        chooser.addOption("Red Leave Box From Oven", leaveBoxOven(true))
+        chooser.addOption("Blue Leave Box From Oven", leaveBoxOven(false))
+        chooser.addOption("Red Leave Box From Oven", leaveBoxOven(true))
+        chooser.addOption("Blue Leave Box From Oven", leaveBoxOven(false))
+        chooser.addOption("Red Leave Box From Pantry", leaveBoxPantry(true))
+        chooser.addOption("Blue Leave Box From Pantry", leaveBoxPantry(false))
+
     }
 }
 
