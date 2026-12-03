@@ -16,19 +16,13 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
     private val applyRobotSpeeds = SwerveRequest.ApplyRobotSpeeds()
     private val builder = FollowPath.Builder(
         drive,
-        placeholder,
-        placeholder,
+        null, //placeholder
+        null, //placeholder
         { speeds: ChassisSpeeds -> driveSubsystem.setControl(applyRobotSpeeds.withSpeeds(speeds)) },
         translationController,
         rotationController,
         crosstrackController
     ).withDefaultShouldFlip()
-
-    fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
-        chooser.addDefaultOption("Do Nothing", Commands.none())
-        chooser.addOption("2+2", twoplustwo())
-        chooser.addOption("Score 4 Oven", score4oven())
-    }
 
     fun connectToAdvantageScope() {
         FollowPath.setDoubleLoggingConsumer { value -> Logger.recordOutput(value.getFirst(), value.getSecond()) }
@@ -65,13 +59,27 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
 
         )
     }
-    private fun scorePantry() : Command {
-        // builderReset
-        // builderRegular
+    private fun scorePantryAndLeaveBox(mirror: Boolean) : Command {
+        val builderReset = builder.withPoseReset {  }.withShouldMirror { mirror }
+        val builderRegular = builder.withShouldMirror { mirror }
         return Commands.sequence(
             // align drive modules
             // score in pantry
-            // builderReset.build(Path("caleb_exit_pantry.json"))
+           builderReset.build(Path("caleb_exit_pantry.json"))
+        )
+    }
+    private fun scorePantryAndStayPut() : Command {
+        return Commands.sequence(
+            // score in pantry
+        )
+    }
+
+    private fun leaveBox(mirror: Boolean) : Command {
+        val builderReset = builder.withPoseReset {  }.withShouldMirror { mirror }
+        val builderRegular = builder.withShouldMirror { mirror }
+        return Commands.sequence(
+            // align drive modules
+            builderReset.build(Path("caleb_exit_pantry.json"))
         )
     }
     private fun scoreDepot(): Command {
@@ -82,6 +90,16 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
             // score in oven
             // builderReset.build(Path("emily_oven.json"))
         )
+    }
+    fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
+        chooser.addDefaultOption("Do Nothing", Commands.none())
+        chooser.addOption("2+2", twoplustwo())
+        chooser.addOption("Score 4 Oven", score4oven())
+        chooser.addOption("(BLUE) Score in Pantry and Leave Box", scorePantryAndLeaveBox(false))
+        chooser.addOption("(RED) Score in Pantry and Leave Box", scorePantryAndLeaveBox(true))
+        chooser.addOption("(BLUE) Leave Box From Pantry Starting Point", leaveBox(false))
+        chooser.addOption("(RED) Leave Box From Pantry Starting Point", leaveBox(true))
+        chooser.addOption("Score in Pantry and Stay Put", scorePantryAndStayPut())
     }
 }
 
