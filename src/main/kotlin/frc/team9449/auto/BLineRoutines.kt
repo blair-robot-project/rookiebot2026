@@ -84,11 +84,4 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         )
     }
 }
-class RobotContainer {
-    private val drive = DriveSubsystem(DriveIOHardware)
-    private val manip = ManipSubsystem(ManipIOHardware)
-    private val arm = ArmSubsystem(ArmIOHardware())
 
-    val routines = BLineRoutines(drive, manip, arm)
-    val autoChooser = LoggedDashboardChooser<Command>("Auto Choices")
-}
