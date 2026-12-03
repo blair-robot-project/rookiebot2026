@@ -24,11 +24,6 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         crosstrackController
     ).withDefaultShouldFlip()
 
-    fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
-        chooser.addDefaultOption("Do Nothing", Commands.none())
-        chooser.addOption("2+2", twoplustwo())
-        chooser.addOption("Score 4 Oven", score4oven())
-    }
 
     fun connectToAdvantageScope() {
         FollowPath.setDoubleLoggingConsumer { value -> Logger.recordOutput(value.getFirst(), value.getSecond()) }
@@ -49,39 +44,31 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         FollowPath.registerEventTrigger("liftL2", arm.level2Command())
         FollowPath.registerEventTrigger("liftL3", arm.level3Command())
     }
-    private fun twoplustwo(): Command {
-        // builderReset
-        // builderRegular
-        return Commands.sequence(
-            // align drive modules
-            // score in pantry x2
-            // builderReset.build(Path("Jayden1.json"))
-            // start intake
-            // builderRegular.build(Path("Jayden2.json"))
-            // builderRegular.build(Path("Jayden3.json"))
-            // stop intake
-            // builderRegular.build(Path("Jayden4.json"))
-            // start outtake/score in oven x2
 
-        )
-    }
-    private fun scorePantry() : Command {
-        // builderReset
-        // builderRegular
+    private fun scorePantry(mirror: Boolean) : Command {
+        val builderReset = builder.withPoseReset {  }
+        val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
             // align drive modules
             // score in pantry
             // builderReset.build(Path("caleb_exit_pantry.json"))
         )
     }
-    private fun scoreDepot(): Command {
-        // builderReset
-        // builderRegular
+    private fun scoreOven(mirror: Boolean): Command {
+        val builderReset = builder.withPoseReset {  }
+        val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
             // align drive modules
             // score in oven
             // builderReset.build(Path("emily_oven.json"))
         )
+    }
+    fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
+        chooser.addDefaultOption("Do Nothing", Commands.none())
+        chooser.addOption("Red Score Pantry", scorePantry(true))
+        chooser.addOption("Blue Score Pantry", scorePantry(false))
+        chooser.addOption("Red Score Oven", scoreOven(true))
+        chooser.addOption("Blue Score Oven", scoreOven(false))
     }
 }
 
