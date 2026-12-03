@@ -143,8 +143,5 @@ class DriveSubsystem(
             blTurn.setSetpoint(blAngle)
             brTurn.setSetpoint(brAngle)
             Logger.recordOutput("Swerve/Module States", arrayOf(moduleStates))
-
-
-
         }
 }

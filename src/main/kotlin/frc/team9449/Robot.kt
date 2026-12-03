@@ -1,9 +1,9 @@
 package frc.team9449
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
-import org.littletonrobotics.junction.LoggedRobot
 import edu.wpi.first.math.MathUtil
 import edu.wpi.first.wpilibj2.command.CommandScheduler
+import org.littletonrobotics.junction.LoggedRobot
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.NT4Publisher
 
@@ -18,15 +18,16 @@ class Robot : LoggedRobot() {
     override fun autonomousPeriodic() {
         // Ditto
     }
+
     // I was also told to do the rest of the functions so here we are??? I'm lost :|
     override fun robotPeriodic() {
         CommandScheduler.getInstance().run()
     }
     override fun autonomousInit() {}
     private val robotContainer = RobotContainer
-    init{
+    init {
         HAL.report(FRCNetComm.tResourceType.kResourceType_Language, FRCNetComm.tInstances.kLanguage_Kotlin)
-        Logger.addDataReceiver ( NT4Publisher() )
+        Logger.addDataReceiver(NT4Publisher())
         Logger.start()
     }
     override fun robotInit() {
