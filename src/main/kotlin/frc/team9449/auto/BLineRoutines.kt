@@ -24,6 +24,7 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         crosstrackController
     ).withDefaultShouldFlip()
 
+
     fun connectToAdvantageScope() {
         FollowPath.setDoubleLoggingConsumer { value -> Logger.recordOutput(value.getFirst(), value.getSecond()) }
         FollowPath.setBooleanLoggingConsumer { value -> Logger.recordOutput(value.getFirst(), value.getSecond()) }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "project_id": "workspace-32861dc5-6527-464b-a9a5-adad70496eae",
+  "project_id": "workspace-3205adbb-1501-4bb0-a42e-fdce2e79fa0e",
   "display_name": "autos",
   "editor_config": {
     "gui": {
@@ -25,106 +25,9 @@
   },
   "paths": [
     {
-      "path_id": "path-b68903da-6f7e-4a07-8c35-815b2bf28435",
-      "display_name": "Caleb_PantryGrabPantry",
-      "file_name": "Caleb_PantryGrabPantry.json",
-      "editor_metadata": {
-        "ranged_constraints": [
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 2.35,
-            "start_ordinal": 1,
-            "end_ordinal": 1,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 4.7,
-            "start_ordinal": 2,
-            "end_ordinal": 2,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 1.83,
-            "start_ordinal": 3,
-            "end_ordinal": 3,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 2.23,
-            "start_ordinal": 4,
-            "end_ordinal": 4,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 1.5,
-            "start_ordinal": 5,
-            "end_ordinal": 5,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 4.7,
-            "start_ordinal": 6,
-            "end_ordinal": 6,
-            "source": "auto_velocity"
-          }
-        ]
-      }
-    },
-    {
-      "path_id": "path-d51f2161-d263-4ffe-870d-0a2b75a6edde",
-      "display_name": "Jayden 1",
-      "file_name": "Jayden 1.json",
-      "editor_metadata": {
-        "ranged_constraints": [
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 2.35,
-            "start_ordinal": 1,
-            "end_ordinal": 1,
-            "source": "auto_velocity"
-          }
-        ]
-      }
-    },
-    {
-      "path_id": "path-7acadd88-2de4-4217-8f08-98a4118b3585",
-      "display_name": "Jayden 2",
-      "file_name": "Jayden 2.json",
-      "editor_metadata": {
-        "ranged_constraints": [
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 2.35,
-            "start_ordinal": 1,
-            "end_ordinal": 1,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 1.1,
-            "start_ordinal": 2,
-            "end_ordinal": 2,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 4.7,
-            "start_ordinal": 3,
-            "end_ordinal": 3,
-            "source": "auto_velocity"
-          }
-        ]
-      }
-    },
-    {
-      "path_id": "path-34d216a1-c67c-4076-98b0-f63c59befadd",
-      "display_name": "Jayden 3",
-      "file_name": "Jayden 3.json",
+      "path_id": "path-22da7ae1-4af3-4247-9358-008fdf0e98f3",
+      "display_name": "caleb_exit_pantry",
+      "file_name": "caleb_exit_pantry.json",
       "editor_metadata": {
         "ranged_constraints": [
           {
@@ -145,103 +48,77 @@
       }
     },
     {
-      "path_id": "path-46f95be6-6691-4508-bf5f-ec6b1bf7330c",
-      "display_name": "Jayden 4",
-      "file_name": "Jayden 4.json",
-      "editor_metadata": {
-        "ranged_constraints": [
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 2.35,
-            "start_ordinal": 1,
-            "end_ordinal": 1,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 4.7,
-            "start_ordinal": 2,
-            "end_ordinal": 2,
-            "source": "auto_velocity"
-          }
-        ]
-      }
-    },
-    {
-      "path_id": "path-72178c29-5349-4313-b7fd-c03c56aa1bca",
-      "display_name": "emily_4oven",
-      "file_name": "emily_4oven.json",
-      "editor_metadata": {
-        "ranged_constraints": [
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 2.35,
-            "start_ordinal": 1,
-            "end_ordinal": 1,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 4.63,
-            "start_ordinal": 2,
-            "end_ordinal": 3,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 1.33,
-            "start_ordinal": 4,
-            "end_ordinal": 4,
-            "source": "auto_velocity"
-          },
-          {
-            "key": "max_velocity_meters_per_sec",
-            "value": 4.7,
-            "start_ordinal": 5,
-            "end_ordinal": 6,
-            "source": "auto_velocity"
-          }
-        ]
-      }
-    },
-    {
-      "path_id": "path-3f047127-3d13-4cce-baaa-58c00097e52b",
+      "path_id": "path-080ee516-5f45-4165-a779-102e98a5ecd4",
       "display_name": "emily_oven",
       "file_name": "emily_oven.json",
       "editor_metadata": {
-        "preview": {
-          "start_pose": {
-            "x_meters": 7.735,
-            "y_meters": 3.615,
-            "rotation_radians": 0
-          }
-        },
         "ranged_constraints": [
           {
             "key": "max_velocity_meters_per_sec",
             "value": 2.35,
             "start_ordinal": 1,
             "end_ordinal": 1,
-            "source": "auto_velocity",
-            "auto_velocity": {
-              "velocity_safety_factor": 1,
-              "acceleration_safety_factor": 1,
-              "merge_tolerance_meters_per_sec": 0.3,
-              "input_signature": "{\"solverVersion\":17,\"driveType\":\"swerve\",\"preview\":{\"start_pose\":{\"x_meters\":7.735,\"y_meters\":3.615,\"rotation_radians\":0}},\"tankDirection\":null,\"handoffModes\":[\"radius\",\"radius\"],\"pathElements\":[{\"type\":\"waypoint\",\"xMeters\":0.8631345009910688,\"yMeters\":2.6702105370765308,\"handoffRadiusMeters\":\"auto\",\"rotationRadians\":-3.1371959154673372,\"profiledRotation\":true},{\"type\":\"waypoint\",\"xMeters\":2.797000168941481,\"yMeters\":3.1130804922334816,\"handoffRadiusMeters\":\"auto\",\"rotationRadians\":3.137670764854613,\"profiledRotation\":true}],\"scalarConstraints\":{\"minVelocityMps\":null,\"minVelocityDegPerSec\":null,\"endTranslationTolerance\":null,\"endRotationTolerance\":null,\"maxVelocityMps\":null,\"maxAccelerationMps2\":null,\"maxVelocityDegPerSec\":null,\"maxAccelerationDegPerSec\":null},\"rangedConstraints\":[],\"config\":{\"endTranslationTolerance\":0.03,\"endRotationTolerance\":2,\"maxVelocityMps\":4.7,\"maxAccelerationMps2\":7,\"handoffRadiusMeters\":0.2,\"maxVelocityDegPerSec\":720,\"maxAccelerationDegPerSec\":1500,\"autoVelocityVelocitySafetyFactor\":1,\"autoVelocityAccelerationSafetyFactor\":1},\"options\":{\"velocitySafetyFactor\":1,\"accelerationSafetyFactor\":1,\"sampleStepMeters\":null,\"mergeToleranceMps\":0.3,\"includeGeneratedRadiiInCacheKey\":false}}"
-            }
+            "source": "auto_velocity"
           },
           {
             "key": "max_velocity_meters_per_sec",
             "value": 4.7,
             "start_ordinal": 2,
             "end_ordinal": 2,
-            "source": "auto_velocity",
-            "auto_velocity": {
-              "velocity_safety_factor": 1,
-              "acceleration_safety_factor": 1,
-              "merge_tolerance_meters_per_sec": 0.3,
-              "input_signature": "{\"solverVersion\":17,\"driveType\":\"swerve\",\"preview\":{\"start_pose\":{\"x_meters\":7.735,\"y_meters\":3.615,\"rotation_radians\":0}},\"tankDirection\":null,\"handoffModes\":[\"radius\",\"radius\"],\"pathElements\":[{\"type\":\"waypoint\",\"xMeters\":0.8631345009910688,\"yMeters\":2.6702105370765308,\"handoffRadiusMeters\":\"auto\",\"rotationRadians\":-3.1371959154673372,\"profiledRotation\":true},{\"type\":\"waypoint\",\"xMeters\":2.797000168941481,\"yMeters\":3.1130804922334816,\"handoffRadiusMeters\":\"auto\",\"rotationRadians\":3.137670764854613,\"profiledRotation\":true}],\"scalarConstraints\":{\"minVelocityMps\":null,\"minVelocityDegPerSec\":null,\"endTranslationTolerance\":null,\"endRotationTolerance\":null,\"maxVelocityMps\":null,\"maxAccelerationMps2\":null,\"maxVelocityDegPerSec\":null,\"maxAccelerationDegPerSec\":null},\"rangedConstraints\":[],\"config\":{\"endTranslationTolerance\":0.03,\"endRotationTolerance\":2,\"maxVelocityMps\":4.7,\"maxAccelerationMps2\":7,\"handoffRadiusMeters\":0.2,\"maxVelocityDegPerSec\":720,\"maxAccelerationDegPerSec\":1500,\"autoVelocityVelocitySafetyFactor\":1,\"autoVelocityAccelerationSafetyFactor\":1},\"options\":{\"velocitySafetyFactor\":1,\"accelerationSafetyFactor\":1,\"sampleStepMeters\":null,\"mergeToleranceMps\":0.3,\"includeGeneratedRadiiInCacheKey\":false}}"
-            }
+            "source": "auto_velocity"
+          }
+        ]
+      }
+    },
+    {
+      "path_id": "path-7ea26f8c-c35e-41f8-aafe-55d694c28651",
+      "display_name": "optnl_caleb_push_carrot_1",
+      "file_name": "optnl_caleb_push_carrot_1.json",
+      "editor_metadata": {
+        "ranged_constraints": [
+          {
+            "key": "max_velocity_meters_per_sec",
+            "value": 2.35,
+            "start_ordinal": 1,
+            "end_ordinal": 1,
+            "source": "auto_velocity"
+          },
+          {
+            "key": "max_velocity_meters_per_sec",
+            "value": 4.7,
+            "start_ordinal": 2,
+            "end_ordinal": 2,
+            "source": "auto_velocity"
+          }
+        ]
+      }
+    },
+    {
+      "path_id": "path-c3f92585-3a3f-4435-846d-c699472d16ef",
+      "display_name": "optnl_caleb_push_carrot_2",
+      "file_name": "optnl_caleb_push_carrot_2.json",
+      "editor_metadata": {
+        "ranged_constraints": [
+          {
+            "key": "max_velocity_meters_per_sec",
+            "value": 2.35,
+            "start_ordinal": 1,
+            "end_ordinal": 1,
+            "source": "auto_velocity"
+          },
+          {
+            "key": "max_velocity_meters_per_sec",
+            "value": 4.49,
+            "start_ordinal": 2,
+            "end_ordinal": 2,
+            "source": "auto_velocity"
+          },
+          {
+            "key": "max_velocity_meters_per_sec",
+            "value": 2.2,
+            "start_ordinal": 3,
+            "end_ordinal": 3,
+            "source": "auto_velocity"
           }
         ]
       }
