@@ -19,7 +19,6 @@ class DriveSubsystem(
     private val blIO: SwerveIO,
     private val brIO: SwerveIO
 ) : SubsystemBase() {
-    // Move to Constants
 
     // When you initialize the class, make 4 ModuleIOInputsAutoLogged.
     private val inputsFL: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
@@ -28,10 +27,10 @@ class DriveSubsystem(
     private val inputsBR: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
 
     // see location of each wheel from Center of the car.
-    val flLocation = Translation2d(RobotConstants.ROBOT_WIDTH / 2, RobotConstants.ROBOT_LENGTH / 2)
-    val frLocation = Translation2d(-RobotConstants.ROBOT_WIDTH / 2, RobotConstants.ROBOT_LENGTH / 2)
-    val blLocation = Translation2d(RobotConstants.ROBOT_WIDTH / 2, -RobotConstants.ROBOT_LENGTH / 2)
-    val brLocation = Translation2d(-RobotConstants.ROBOT_WIDTH / 2, -RobotConstants.ROBOT_LENGTH / 2)
+    val flLocation = Translation2d(RobotConstants.ROBOT_LENGTH / 2, RobotConstants.ROBOT_WIDTH / 2)
+    val frLocation = Translation2d(RobotConstants.ROBOT_LENGTH / 2, -RobotConstants.ROBOT_WIDTH / 2)
+    val blLocation = Translation2d(-RobotConstants.ROBOT_LENGTH / 2, RobotConstants.ROBOT_WIDTH / 2)
+    val brLocation = Translation2d(-RobotConstants.ROBOT_LENGTH / 2, -RobotConstants.ROBOT_WIDTH / 2)
 
     // enter kinematics
     val kinematics = SwerveDriveKinematics(
@@ -144,11 +143,6 @@ class DriveSubsystem(
             blTurn.setSetpoint(blAngle)
             brTurn.setSetpoint(brAngle)
             Logger.recordOutput("Swerve/Module States", arrayOf(moduleStates))
-            val flArray = arrayOf(flVelocity,flAngle)
-            val frArray = arrayOf(frVelocity,frAngle)
-            val blArray = arrayOf(blVelocity,blAngle)
-            val brArray = arrayOf(brVelocity,brAngle)
-            val actual = arrayOf(flArray,frArray,blArray,brArray)
 
 
 
