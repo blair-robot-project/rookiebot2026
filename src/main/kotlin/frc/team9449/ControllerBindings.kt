@@ -1,3 +1,5 @@
 package frc.team9449
 
-class ControllerBindings
+class ControllerBindings (robotContainer: RobotContainer) {
+
+}
