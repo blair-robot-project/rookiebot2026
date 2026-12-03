@@ -9,7 +9,7 @@ import frc.team449.subsystems.vision.PoseObservations
 import frc.team449.subsystems.vision.TargetObservations
 import frc.team449.subsystems.vision.VisionIO
 import frc.team449.subsystems.vision.VisionIOLimelight
-import frc.team9449.VisionConstants
+import frc.team9449.Constants
 import org.photonvision.PhotonCamera
 
 open class VisionIOPhoton(Name: String, val Offset: Transform3d) : VisionIO {
@@ -65,7 +65,7 @@ open class VisionIOPhoton(Name: String, val Offset: Transform3d) : VisionIO {
             } else if (result.targets.isNotEmpty()) {
                 val target = result.targets[0]
 
-                val pose = VisionConstants.REBUILT_FIELD_LAYOUT.getTagPose(target.fiducialId)
+                val pose = Constants.VisionConstants.REBUILT_FIELD_LAYOUT.getTagPose(target.fiducialId)
 
                 if (pose.isPresent) {
                     val robotToCamera = Offset

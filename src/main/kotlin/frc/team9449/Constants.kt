@@ -2,7 +2,36 @@ package frc.team9449
 
 import edu.wpi.first.apriltag.AprilTagFieldLayout
 import edu.wpi.first.apriltag.AprilTagFields
+import edu.wpi.first.wpilibj.RobotBase
 
-object VisionConstants {
-    val REBUILT_FIELD_LAYOUT: AprilTagFieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded)
+object Constants {
+
+    enum class Mode {
+        REAL,
+        SIM,
+        REPLAY
+    }
+    val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
+
+    object AutoConstants {
+
+    }
+    object VisionConstants {
+        val REBUILT_FIELD_LAYOUT: AprilTagFieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded)
+    }
+    object FieldConstants {
+
+    }
 }
+enum class Mode {
+    REAL, SIM, REPLAY
+}
+object ArmConstants {
+    const val ARM_KI = 0.0
+    const val ARM_KD = 0.0
+    const val ARM_KP = 0.0
+    const val ARM_MOTOR_ID = 6
+    // temp motor ID please change
+}
+
+
