@@ -6,6 +6,7 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import frc.robot.lib.BLine.FollowPath
+import frc.robot.lib.BLine.Path
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
@@ -23,7 +24,6 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         rotationController,
         crosstrackController
     ).withDefaultShouldFlip()
-
 
     fun connectToAdvantageScope() {
         FollowPath.setDoubleLoggingConsumer { value -> Logger.recordOutput(value.getFirst(), value.getSecond()) }
@@ -51,7 +51,7 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         return Commands.sequence(
             // align drive modules
             // score in pantry
-            // builderReset.build(Path("caleb_exit_pantry.json"))
+            builderReset.build(Path("caleb_exit_pantry.json"))
         )
     }
     private fun scoreOven(mirror: Boolean): Command {
@@ -60,7 +60,7 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         return Commands.sequence(
             // align drive modules
             // score in oven
-            // builderReset.build(Path("emily_oven.json"))
+            builderReset.build(Path("emily_oven.json"))
         )
     }
     fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
