@@ -39,8 +39,10 @@ class VisionSubsystem(
                     range(observation.pose.x, 0, FEILD_SIZE_X) &&
                     range(observation.pose.y, 0, FEILD_SIZE_Y) &&
                     observation.pose.z < 0.5
-                ) acceptedRobotPosesPart2.add(observation)
-                else rejectedRobotPosesTheSequel.add(observation)
+                ) {
+                    acceptedRobotPosesPart2.add(observation)
+                    standardDeviation.add((observation.avgTagDist * observation.avgTagDist) / observation.tagCount)
+                } else rejectedRobotPosesTheSequel.add(observation)
             }
         }
     }
