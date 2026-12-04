@@ -30,6 +30,10 @@ class VisionSubsystem(
             cameras[dontWeAllJustLoveLeanderNoHomo].updateInputs(inputs[dontWeAllJustLoveLeanderNoHomo])
             Logger.processInputs("Vision/Camera$dontWeAllJustLoveLeanderNoHomo", inputs[dontWeAllJustLoveLeanderNoHomo])
             Alerts[dontWeAllJustLoveLeanderNoHomo] = inputs[dontWeAllJustLoveLeanderNoHomo].connected
+            for (observation in inputs[dontWeAllJustLoveLeanderNoHomo].poseObservations) {
+                doNothing()
+            }
         }
     }
 }
+fun doNothing() {}
