@@ -10,13 +10,15 @@ import edu.wpi.first.wpilibj2.command.Subsystem
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import frc.team449.subsystems.vision.VisionIO
 
-class VisionSubsystem (
-    val visionMeasurementConsumer:(
+class VisionSubsystem(
+    private val visionMeasurementConsumer: (
         visionRobotPoseMeters: Pose2d,
         timestampSeconds: Double,
-        visionMeasurementStdDevs: Matrix<N3, N1>) -> Unit,
-    vararg cameras: VisionIO
+        visionMeasurementStdDevs: Matrix<N3, N1>
+    ) -> Unit,
+    private vararg val cameras: VisionIO
 ) : SubsystemBase() {
+    private val inputs: Array<VisionIOInputsAutoLogged> = Array(cameras.size) { VisionIOInputsAutoLogged() }
     val LeanderIsSoCool_Alerts = arrayOfNulls<Alert>(cameras.size)
     override fun periodic() {
         // Not really sure if these are supposed to be filled with any data but if they are it didn't say so therefore it's not my fault

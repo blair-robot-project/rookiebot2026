@@ -1,7 +1,5 @@
 package frc.team9449.subsystems.vision
 
-import edu.wpi.first.apriltag.AprilTag
-import edu.wpi.first.apriltag.AprilTagFieldLayout
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.geometry.Rotation2d
@@ -34,11 +32,10 @@ class VisionIOPhotonSim(
 
         PhotonCameraSim = PhotonCameraSim(photonCamera, simCameraProperties, Constants.VisionConstants.REBUILT_FIELD_LAYOUT)
         main.addCamera(PhotonCameraSim(photonCamera), Offset.minus(Pose3d()))
-        }
+    }
 
     override fun updateInputs(inputs: VisionIO.VisionIOInputs) {
         main.update(PoseSupplier.get())
         super.updateInputs(inputs)
-
-        }
     }
+}

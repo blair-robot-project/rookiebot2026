@@ -46,7 +46,6 @@ class VisionIOLimelight(
             )
             .save()
 
-
         val visionEstimate: Optional<LimelightResults> =
             limelight.data.results
 
@@ -71,25 +70,25 @@ class VisionIOLimelight(
             inputs.poseObservations = emptyArray()
         }
 
-            if (visionEstimate.isPresent) {
-                val results = visionEstimate.get()
-                if (results.targets_Fiducials != null) {
-                    val X_ROT = Rotation2d.fromDegrees(results.targets_Fiducials[0].tx)
-                    val Y_ROT = Rotation2d.fromDegrees(results.targets_Fiducials[0].ty)
+        if (visionEstimate.isPresent) {
+            val results = visionEstimate.get()
+            if (results.targets_Fiducials != null) {
+                val X_ROT = Rotation2d.fromDegrees(results.targets_Fiducials[0].tx)
+                val Y_ROT = Rotation2d.fromDegrees(results.targets_Fiducials[0].ty)
 
-                    inputs.latestTargetObservations = TargetObservations(X_ROT, Y_ROT)
-                    val ListofIDs = mutableSetOf<Int>()
-                    for (target in results.targets_Fiducials) {
-                        ListofIDs.add(target.fiducialID.toInt())
-                    }
-                    inputs.tagIds = ListofIDs.toIntArray()
-                } else {
-                    inputs.latestTargetObservations = TargetObservations(Rotation2d.kZero, Rotation2d.kZero)
-                    inputs.tagIds = IntArray(0)
+                inputs.latestTargetObservations = TargetObservations(X_ROT, Y_ROT)
+                val ListofIDs = mutableSetOf<Int>()
+                for (target in results.targets_Fiducials) {
+                    ListofIDs.add(target.fiducialID.toInt())
                 }
+                inputs.tagIds = ListofIDs.toIntArray()
             } else {
-                inputs.connected = false
-                inputs.poseObservations = emptyArray()
+                inputs.latestTargetObservations = TargetObservations(Rotation2d.kZero, Rotation2d.kZero)
+                inputs.tagIds = IntArray(0)
             }
+        } else {
+            inputs.connected = false
+            inputs.poseObservations = emptyArray()
         }
     }
+}

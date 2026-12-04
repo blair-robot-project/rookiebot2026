@@ -13,15 +13,11 @@ object Constants {
     }
     val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
-    object AutoConstants {
-
-    }
+    object AutoConstants
     object VisionConstants {
         val REBUILT_FIELD_LAYOUT: AprilTagFieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded)
     }
-    object FieldConstants {
-
-    }
+    object FieldConstants
 }
 enum class Mode {
     REAL, SIM, REPLAY
@@ -33,5 +29,3 @@ object ArmConstants {
     const val ARM_MOTOR_ID = 6
     // temp motor ID please change
 }
-
-
