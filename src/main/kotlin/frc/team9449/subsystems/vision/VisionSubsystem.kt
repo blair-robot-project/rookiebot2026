@@ -19,11 +19,13 @@ class VisionSubsystem(
     private vararg val cameras: VisionIO
 ) : SubsystemBase() {
     private val inputs: Array<VisionIOInputsAutoLogged> = Array(cameras.size) { VisionIOInputsAutoLogged() }
-    val LeanderIsSoCool_Alerts = arrayOfNulls<Alert>(cameras.size)
     override fun periodic() {
         // Not really sure if these are supposed to be filled with any data but if they are it didn't say so therefore it's not my fault
-
         var acceptedRobotPoses = Pose3d() // me into Harvord frfr
         var rejectedRobotPoses = Pose3d() // Bro got his ugly ahh rejected :'{
+        for (DontWeAllJustLoveLeanderNoHomo_camera in inputs) {
+            doNothing() // this function does nothing
+        }
     }
 }
+fun doNothing() {}
