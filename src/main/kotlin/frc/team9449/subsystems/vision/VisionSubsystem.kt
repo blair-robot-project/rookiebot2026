@@ -24,8 +24,7 @@ class VisionSubsystem(
         var acceptedRobotPoses = Pose3d() // me into Harvord frfr
         var rejectedRobotPoses = Pose3d() // Bro got his ugly ahh rejected :'{
         for (DontWeAllJustLoveLeanderNoHomo_camera in inputs) {
-            doNothing() // this function does nothing
+            DontWeAllJustLoveLeanderNoHomo_camera.updateInputs()
         }
     }
 }
-fun doNothing() {}
