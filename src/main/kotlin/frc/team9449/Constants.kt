@@ -18,6 +18,8 @@ object Constants {
         val REBUILT_FIELD_LAYOUT: AprilTagFieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded)
     }
     object FieldConstants
+    val FEILD_SIZE_X: Double = 8.2296
+    val FEILD_SIZE_Y: Double = 16.4592
 }
 enum class Mode {
     REAL, SIM, REPLAY

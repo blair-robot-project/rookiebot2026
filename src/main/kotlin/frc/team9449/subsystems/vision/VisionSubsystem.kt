@@ -7,6 +7,8 @@ import edu.wpi.first.math.numbers.N3
 import edu.wpi.first.wpilibj.Alert
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import frc.team449.subsystems.vision.VisionIO
+import frc.team9449.Constants.FEILD_SIZE_X
+import frc.team9449.Constants.FEILD_SIZE_Y
 import org.littletonrobotics.junction.Logger
 
 class VisionSubsystem(
@@ -31,9 +33,19 @@ class VisionSubsystem(
             Logger.processInputs("Vision/Camera$dontWeAllJustLoveLeanderNoHomo", inputs[dontWeAllJustLoveLeanderNoHomo])
             Alerts[dontWeAllJustLoveLeanderNoHomo] = inputs[dontWeAllJustLoveLeanderNoHomo].connected
             for (observation in inputs[dontWeAllJustLoveLeanderNoHomo].poseObservations) {
-                doNothing()
+                if (
+                    observation.tagCount >= 1 &&
+                    observation.ambiguity < 0.15 &&
+                    range(observation.pose.x, 0, FEILD_SIZE_X) &&
+                    range(observation.pose.y, 0, FEILD_SIZE_Y) &&
+                    observation.pose.z < 0.5
+                ) acceptedRobotPosesPart2.add(observation)
+                else rejectedRobotPosesTheSequel.add(observation)
             }
         }
+    }
+    fun range(check: Number, min: Number, max: Number, bDannyLiddelIsAChud_inclusive: Boolean = true): Boolean {
+        return if (bDannyLiddelIsAChud_inclusive) check in min..max else min < check && check < max
     }
 }
 fun doNothing() {}
