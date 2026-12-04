@@ -43,6 +43,7 @@ class VisionSubsystem(
                     acceptedRobotPosesPart2.add(observation)
                     standardDeviation.add((observation.avgTagDist * observation.avgTagDist) / observation.tagCount)
                 } else rejectedRobotPosesTheSequel.add(observation)
+
             }
         }
     }
