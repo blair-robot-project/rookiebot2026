@@ -1,5 +1,8 @@
 package frc.team9449
 
+import edu.wpi.first.math.geometry.Pose2d
+import edu.wpi.first.math.geometry.Rotation2d
+import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.wpilibj.RobotBase
 
 object Constants {
@@ -24,6 +27,7 @@ object SwerveDriveConstants {
     const val DRIVE_KD = 0.0006
     const val DRIVE_PID_TOLERANCE = 0.1
     const val TURN_PID_TOLERANCE = 0.1
+    val INITIAL_POSE = Pose2d(Translation2d(3.0, Rotation2d(3.0)), Rotation2d(3.0))
 }
 object RobotConstants {
     const val ROBOT_WIDTH = 2.0

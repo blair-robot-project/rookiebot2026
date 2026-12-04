@@ -19,6 +19,10 @@ interface SwerveIO {
         @JvmField var velocityDrive: Double = 0.0
 
         @JvmField var driveVolt: Double = 0.0
+
+        @JvmField var gyroRotation: Rotation2d = Rotation2d()
+
+        @JvmField var DistanceMeters: Double = 0.0
     }
 
     fun setTurnVolt(volts: Double)

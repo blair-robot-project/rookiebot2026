@@ -1,9 +1,11 @@
 package frc.team9449.subsystem.swerve
 
 import edu.wpi.first.math.controller.PIDController
+import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator
 import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics
+import edu.wpi.first.math.kinematics.SwerveModulePosition
 import edu.wpi.first.math.kinematics.SwerveModuleState
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
@@ -38,6 +40,18 @@ class SwerveSubsystem(
         frLocation,
         blLocation,
         brLocation
+    )
+
+    val swerveModulePositionFl = SwerveModulePosition(inputsFL.DistanceMeters, inputsFL.angleTurn)
+    val swerveModulePositionFr = SwerveModulePosition(inputsFR.DistanceMeters, inputsFR.angleTurn)
+    val swerveModulePositionBl = SwerveModulePosition(inputsBL.DistanceMeters, inputsBL.angleTurn)
+    val swerveModulePositionBr = SwerveModulePosition(inputsBR.DistanceMeters, inputsBR.angleTurn)
+
+    private val poseEstimator = SwerveDrivePoseEstimator(
+        kinematics,
+        inputsFL.gyroRotation,
+        arrayOf(swerveModulePositionFl, swerveModulePositionFr, swerveModulePositionBl, swerveModulePositionBr),
+        SwerveDriveConstants.INITIAL_POSE
     )
 
     val flDrive: PIDController = PIDController(SwerveDriveConstants.DRIVE_KP, SwerveDriveConstants.DRIVE_KI, SwerveDriveConstants.DRIVE_KD)
@@ -95,6 +109,8 @@ class SwerveSubsystem(
         frIO.setTurnVolt(frTurnVolt)
         blIO.setTurnVolt(blTurnVolt)
         brIO.setTurnVolt(brTurnVolt)
+
+        poseEstimator.update(inputsFL.gyroRotation, arrayOf(swerveModulePositionFl, swerveModulePositionFr, swerveModulePositionBl, swerveModulePositionBr))
     }
 
     // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.
