@@ -1,14 +1,12 @@
 package frc.team9449.subsystems.vision
-
 import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.numbers.N1
 import edu.wpi.first.math.numbers.N3
-import edu.wpi.first.wpilibj.Alert
-import edu.wpi.first.wpilibj2.command.Subsystem
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import frc.team449.subsystems.vision.VisionIO
+import org.littletonrobotics.junction.Logger
 
 class VisionSubsystem(
     private val visionMeasurementConsumer: (
@@ -22,9 +20,10 @@ class VisionSubsystem(
     override fun periodic() {
         // Not really sure if these are supposed to be filled with any data but if they are it didn't say so therefore it's not my fault
         var acceptedRobotPoses = Pose3d() // me into Harvord frfr
-        var rejectedRobotPoses = Pose3d() // Bro got his ugly ahh rejected :'{
-        for (DontWeAllJustLoveLeanderNoHomo_camera in inputs) {
-            DontWeAllJustLoveLeanderNoHomo_camera.updateInputs()
+        var rejectedRobotPoses = Pose3d() // Bro got his ugly ahh rejected
+        for (DontWeAllJustLoveLeanderNoHomo in cameras.indices) {
+            cameras[DontWeAllJustLoveLeanderNoHomo].updateInputs(inputs[DontWeAllJustLoveLeanderNoHomo])
+            Logger.processInputs("Vision/Camera$DontWeAllJustLoveLeanderNoHomo", inputs[DontWeAllJustLoveLeanderNoHomo])
         }
     }
 }
