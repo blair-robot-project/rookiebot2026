@@ -21,9 +21,11 @@ class VisionSubsystem(
     val Alerts: Array<Alert?> = arrayOfNulls(cameras.size)
     override fun periodic() {
         // Not really sure if these are supposed to be filled with any data but if they are it didn't say so therefore it's not my fault
-        val acceptedRobotPoses = Pose3d() // me into Harvord frfr
-        val rejectedRobotPoses = Pose3d() // Bro got his ugly ahh rejected
+        val acceptedRobotPoses = mutableSetOf<Pose3d>() // me into Harvord frfr
+        val rejectedRobotPoses = mutableSetOf<Pose3d>() // Bro got his ugly ahh rejected
         for (dontWeAllJustLoveLeanderNoHomo in cameras.indices) {
+            val acceptedRobotPosesPart2 = mutableSetOf<Pose3d>()
+            val rejectedRobotPosesTheSequel = mutableSetOf<Pose3d>() // bro is NOT pulling
             cameras[dontWeAllJustLoveLeanderNoHomo].updateInputs(inputs[dontWeAllJustLoveLeanderNoHomo])
             Logger.processInputs("Vision/Camera$dontWeAllJustLoveLeanderNoHomo", inputs[dontWeAllJustLoveLeanderNoHomo])
             Alerts[dontWeAllJustLoveLeanderNoHomo] = inputs[dontWeAllJustLoveLeanderNoHomo].connected
