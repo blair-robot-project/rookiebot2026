@@ -18,13 +18,13 @@ open class ArmIOHardware() : ArmIO {
         val armMotorBusVolt = armMotor.busVoltage
         val armMotorDutyCycle = armMotor.appliedOutput
 
-        inputs.armVelo = Units.rotationsPerMinuteToRadiansPerSecond(armMotor.encoder.velocity)
-        inputs.armVolt = armMotorBusVolt * armMotorDutyCycle
+        inputs.armVelocity = Units.rotationsPerMinuteToRadiansPerSecond(armMotor.encoder.velocity)
+        inputs.armVoltage = armMotorBusVolt * armMotorDutyCycle
         inputs.armAngle = Units.rotationsToRadians(armMotor.encoder.position)
     }
 
-    override fun setArmVolt(volt: Double) {
-        armMotor.setVoltage(volt)
+    override fun setArmVoltage(armVolt: Double) {
+        armMotor.setVoltage(armVolt)
     }
     companion object {
         val armMotorConfig: SparkBaseConfig = SparkMaxConfig().idleMode(SparkBaseConfig.IdleMode.kBrake).smartCurrentLimit(40)

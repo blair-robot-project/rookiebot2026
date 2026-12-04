@@ -9,7 +9,7 @@ import org.littletonrobotics.junction.Logger
 class ArmSubsystem(private val io: ArmIO) : SubsystemBase() {
     private val armController: PIDController =
         PIDController(ArmConstants.ARM_KP, ArmConstants.ARM_KI, ArmConstants.ARM_KD)
-    private val inputs: ArmIOInputsAutoLogged = ArmIOInputsAutoLogged()
+    private val inputs: ArmIOInputsAutoLogged = ArmIOInputsAutoLogged() // ArmIOInputsAutoLogged class has not been created...
     override fun periodic() { // Update These Later
         io.updateInputs(inputs)
         Logger.processInputs("Arm Inputs", inputs)
@@ -17,6 +17,6 @@ class ArmSubsystem(private val io: ArmIO) : SubsystemBase() {
 
     fun setArmAngle(target: Double): Command =
     runOnce {
-    io.setArmVolt(armController.calculate(inputs.armAngle,target))}
+    io.setArmVoltage(armController.calculate(inputs.armAngle,target))}
 
 }
