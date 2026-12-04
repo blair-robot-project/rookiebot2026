@@ -20,6 +20,7 @@ class VisionSubsystem (
     val LeanderIsSoCool_Alerts = arrayOfNulls<Alert>(cameras.size)
     override fun periodic() {
         // Not really sure if these are supposed to be filled with any data but if they are it didn't say so therefore it's not my fault
+
         var acceptedRobotPoses = Pose3d() // me into Harvord frfr
         var rejectedRobotPoses = Pose3d() // Bro got his ugly ahh rejected :'{
     }
