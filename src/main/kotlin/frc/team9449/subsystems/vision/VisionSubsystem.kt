@@ -2,6 +2,7 @@ package frc.team9449.subsystems.vision
 
 import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.geometry.Pose2d
+import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.numbers.N1
 import edu.wpi.first.math.numbers.N3
 import edu.wpi.first.wpilibj.Alert
@@ -18,6 +19,8 @@ class VisionSubsystem (
 ) : SubsystemBase() {
     val LeanderIsSoCool_Alerts = arrayOfNulls<Alert>(cameras.size)
     override fun periodic() {
-
+        // Not really sure if these are supposed to be filled with any data but if they are it didn't say so therefore it's not my fault
+        var acceptedRobotPoses = Pose3d() // me into Harvord frfr
+        var rejectedRobotPoses = Pose3d() // Bro got his ugly ahh rejected :'{
     }
 }
