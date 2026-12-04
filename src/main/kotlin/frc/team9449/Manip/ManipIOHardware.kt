@@ -11,7 +11,7 @@ import frc.team9449.Constants
 
 open class ManipIOHardware() : ManipIO {
     // Temp motor ID please replace
-    private val rollerMotor = SparkMax(Constants.ManipConstants.ROLLER_MOTOR_ID, SparkLowLevel.MotorType.kBrushless)
+    val rollerMotor = SparkMax(Constants.ManipConstants.ROLLER_MOTOR_ID, SparkLowLevel.MotorType.kBrushless)
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
         val manipMotorBusVolt = rollerMotor.busVoltage
         val manipMotorDutyCycle = rollerMotor.appliedOutput
