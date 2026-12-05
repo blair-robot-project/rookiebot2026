@@ -33,6 +33,7 @@ class ArmIOSim : ArmIOHardware() {
     //Gearing 0.01171875 (14:64 16:64 12:56/ Top 56:12)
     //Gearing 2  4.66
     // Gearbox dc motor
+    
 
 
 
