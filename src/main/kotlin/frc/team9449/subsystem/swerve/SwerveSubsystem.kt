@@ -1,5 +1,6 @@
 package frc.team9449.subsystem.swerve
 
+import com.studica.frc.AHRS
 import edu.wpi.first.math.controller.PIDController
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator
 import edu.wpi.first.math.geometry.Translation2d
@@ -27,6 +28,7 @@ class SwerveSubsystem(
     private val inputsFR: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
     private val inputsBL: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
     private val inputsBR: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
+    private val gyro = AHRS(AHRS.NavXComType.kMXP_UART, AHRS.NavXUpdateRate.k50Hz)
 
     // see location of each wheel from Center of the car.
     val flLocation = Translation2d(RobotConstants.ROBOT_LENGTH / 2, RobotConstants.ROBOT_WIDTH / 2)
@@ -49,7 +51,7 @@ class SwerveSubsystem(
 
     private val poseEstimator = SwerveDrivePoseEstimator(
         kinematics,
-        inputsFL.gyroRotation,
+        gyro.rotation2d,
         arrayOf(swerveModulePositionFl, swerveModulePositionFr, swerveModulePositionBl, swerveModulePositionBr),
         SwerveDriveConstants.INITIAL_POSE
     )
@@ -89,6 +91,7 @@ class SwerveSubsystem(
         Logger.processInputs("Swerve/SwerveFR", inputsFR)
         Logger.processInputs("Swerve/SwerveBL", inputsBL)
         Logger.processInputs("Swerve/SwerveBR", inputsBR)
+        Logger.recordOutput("Swerve/GyroRotation", gyro.rotation2d)
 
         val flDriveVolt = flDrive.calculate(inputsFL.velocityDrive)
         val frDriveVolt = frDrive.calculate(inputsFR.velocityDrive)
@@ -100,17 +103,17 @@ class SwerveSubsystem(
         blIO.setDriveVolt(blDriveVolt)
         brIO.setDriveVolt(brDriveVolt)
 
-        val flTurnVolt = flTurn.calculate(inputsFL.velocityTurn)
-        val frTurnVolt = frTurn.calculate(inputsFR.velocityTurn)
-        val blTurnVolt = blTurn.calculate(inputsBL.velocityTurn)
-        val brTurnVolt = brTurn.calculate(inputsBR.velocityTurn)
+        val flTurnVolt = flTurn.calculate(inputsFL.angleTurn.radians)
+        val frTurnVolt = frTurn.calculate(inputsFR.angleTurn.radians)
+        val blTurnVolt = blTurn.calculate(inputsBL.angleTurn.radians)
+        val brTurnVolt = brTurn.calculate(inputsBR.angleTurn.radians)
 
         flIO.setTurnVolt(flTurnVolt)
         frIO.setTurnVolt(frTurnVolt)
         blIO.setTurnVolt(blTurnVolt)
         brIO.setTurnVolt(brTurnVolt)
 
-        poseEstimator.update(inputsFL.gyroRotation, arrayOf(swerveModulePositionFl, swerveModulePositionFr, swerveModulePositionBl, swerveModulePositionBr))
+        poseEstimator.update(gyro.rotation2d, arrayOf(swerveModulePositionFl, swerveModulePositionFr, swerveModulePositionBl, swerveModulePositionBr))
     }
 
     // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.

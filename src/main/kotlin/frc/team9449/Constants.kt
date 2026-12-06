@@ -28,10 +28,14 @@ object SwerveDriveConstants {
     const val DRIVE_PID_TOLERANCE = 0.1
     const val TURN_PID_TOLERANCE = 0.1
     val INITIAL_POSE = Pose2d(Translation2d(3.0, Rotation2d(3.0)), Rotation2d(3.0))
+    const val DRIVE_MOI = 1.0
+    const val TURN_MOI = 1.0
+    const val DRIVE_GEARING = 1.0
+    const val TURN_GEARING = 1.0
 }
 object RobotConstants {
-    const val ROBOT_WIDTH = 2.0
-    const val ROBOT_LENGTH = 2.0
-    const val WHEEL_DIAMETER_METERS = 2.0
+    const val ROBOT_WIDTH = 0.7493
+    const val ROBOT_LENGTH = 0.7493
+    const val WHEEL_DIAMETER_METERS = 0.10033
     const val MAX_LINEAR_SPEED = 2.0
 }
