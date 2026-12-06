@@ -11,7 +11,7 @@ class ManipSubsystem(private val io: ManipIO, inputs: ManipIO.ManipIOInputs) : S
 
     override fun periodic() {
         io.updateInputs(inputs)
-        Logger.processInputs("Manip Inputs", inputs)
+        Logger.processInputs("Manip", inputs)
     }
 
     fun intake(voltage: Double = Constants.ManipConstants.INTAKE_VOLTS): Command =
