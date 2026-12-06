@@ -87,6 +87,9 @@ class SwerveSubsystem(
     fun poseEstimatorAddVision(pose: Pose2d, timestamp: Double, stdDevs: Matrix<N3, N1>) {
         poseEstimator.addVisionMeasurement(pose, timestamp, stdDevs)
     }
+    fun resetPose(pose: Pose2d) {
+        poseEstimator.resetPose(pose)
+    }
 
     override fun periodic() {
         flIO.updateInputs(inputsFL)
@@ -120,7 +123,12 @@ class SwerveSubsystem(
         blIO.setTurnVolt(blTurnVolt)
         brIO.setTurnVolt(brTurnVolt)
 
-        poseEstimator.update(gyro.rotation2d, arrayOf(swerveModulePositionFl, swerveModulePositionFr, swerveModulePositionBl, swerveModulePositionBr))
+        val swerveModulePositionFlUpdate = SwerveModulePosition(inputsFL.DistanceMeters, inputsFL.angleTurn)
+        val swerveModulePositionFrUpdate = SwerveModulePosition(inputsFR.DistanceMeters, inputsFR.angleTurn)
+        val swerveModulePositionBlUpdate = SwerveModulePosition(inputsBL.DistanceMeters, inputsBL.angleTurn)
+        val swerveModulePositionBrUpdate = SwerveModulePosition(inputsBR.DistanceMeters, inputsBR.angleTurn)
+
+        poseEstimator.update(gyro.rotation2d, arrayOf(swerveModulePositionFlUpdate, swerveModulePositionFrUpdate, swerveModulePositionBlUpdate, swerveModulePositionBrUpdate))
     }
 
     // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.
