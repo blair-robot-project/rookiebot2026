@@ -1,13 +1,17 @@
 package frc.team9449.subsystem.swerve
 
 import com.studica.frc.AHRS
+import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.controller.PIDController
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator
+import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics
 import edu.wpi.first.math.kinematics.SwerveModulePosition
 import edu.wpi.first.math.kinematics.SwerveModuleState
+import edu.wpi.first.math.numbers.N1
+import edu.wpi.first.math.numbers.N3
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import frc.team9449.RobotConstants
@@ -79,6 +83,9 @@ class SwerveSubsystem(
         frDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
         blDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
         brDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
+    }
+    fun poseEstimatorAddVision(pose: Pose2d, timestamp: Double, stdDevs: Matrix<N3, N1>) {
+        poseEstimator.addVisionMeasurement(pose, timestamp, stdDevs)
     }
 
     override fun periodic() {
