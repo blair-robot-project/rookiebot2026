@@ -10,7 +10,7 @@ plugins {
 
 java {}
 
-def ROBOT_MAIN_CLASS = "frc.team449.Main"
+def ROBOT_MAIN_CLASS = "frc.team9449.Main"
 
 // Define my targets (RoboRIO) and artifacts (deployable files)
 // This is added by GradleRIO's backing project DeployUtils.
