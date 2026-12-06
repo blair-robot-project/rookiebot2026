@@ -26,11 +26,11 @@ class ManipIOSim : ManipIOHardware() {
     override fun updateInputs(inputs: ManipIO.ManipIOInputs) {
         val busVoltage = RoboRioSim.getVInVoltage()
         flywheel.setInput(rollerMotorSim.appliedOutput * busVoltage)
-        flywheel.update(0.002)
+        flywheel.update(0.02)
         rollerMotorSim.iterate(
             Units.radiansPerSecondToRotationsPerMinute(flywheel.angularVelocityRadPerSec),
              busVoltage,
-            0.002
+            0.02
         )
         super.updateInputs(inputs)
     }
