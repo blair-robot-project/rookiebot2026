@@ -85,8 +85,6 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         chooser.addOption("Blue Score Oven", scoreOven(false))
         chooser.addOption("Red Leave Box From Oven", leaveBoxOven(true))
         chooser.addOption("Blue Leave Box From Oven", leaveBoxOven(false))
-        chooser.addOption("Red Leave Box From Oven", leaveBoxOven(true))
-        chooser.addOption("Blue Leave Box From Oven", leaveBoxOven(false))
         chooser.addOption("Red Leave Box From Pantry", leaveBoxPantry(true))
         chooser.addOption("Blue Leave Box From Pantry", leaveBoxPantry(false))
 
