@@ -93,7 +93,7 @@ class SwerveSubsystem(
         poseEstimator.resetPose(pose)
     }
 
-    fun getAngularVelocity (angVelo: AngularVelocity3d): AngularVelocity3d {
+    fun getAngularVelocity(): AngularVelocity3d {
         return AngularVelocity3d(DegreesPerSecond.of(gyro.rawAccelX.toDouble()), DegreesPerSecond.of(gyro.rawAccelY.toDouble()), DegreesPerSecond.of(
             gyro.rawAccelZ.toDouble()
         ))
