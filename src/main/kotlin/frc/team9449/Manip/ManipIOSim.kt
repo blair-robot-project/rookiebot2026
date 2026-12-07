@@ -1,15 +1,12 @@
 package frc.team9449.Manip
 
-import edu.wpi.first.math.system.LinearSystem
+import com.revrobotics.sim.SparkMaxSim
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.math.system.plant.LinearSystemId
-import edu.wpi.first.wpilibj.simulation.DCMotorSim
-import edu.wpi.first.wpilibj.simulation.FlywheelSim
-import frc.team9449.Constants
-import com.revrobotics.sim.SparkMaxSim
 import edu.wpi.first.math.util.Units
-import edu.wpi.first.wpilibj.motorcontrol.Spark
+import edu.wpi.first.wpilibj.simulation.FlywheelSim
 import edu.wpi.first.wpilibj.simulation.RoboRioSim
+import frc.team9449.Constants
 
 class ManipIOSim : ManipIOHardware() {
 
@@ -29,7 +26,7 @@ class ManipIOSim : ManipIOHardware() {
         flywheel.update(0.02)
         rollerMotorSim.iterate(
             Units.radiansPerSecondToRotationsPerMinute(flywheel.angularVelocityRadPerSec),
-             busVoltage,
+            busVoltage,
             0.02
         )
         super.updateInputs(inputs)
