@@ -21,7 +21,7 @@ class VisionIOLimelight(
     private val angularVelocitySupplier: Supplier<AngularVelocity3d>,
     offset: Pose3d
 ) : VisionIO {
-    private val limelight = Limelight("Limelight")
+    private val limelight = Limelight(name)
     private var estimationMode = LimelightPoseEstimator.EstimationMode.MEGATAG2
     private var poseObservationTypes = PoseObservationType.MEGATAG2
     private val poseEstimator = limelight.createPoseEstimator(estimationMode)

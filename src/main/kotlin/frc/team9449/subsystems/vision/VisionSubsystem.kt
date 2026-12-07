@@ -1,14 +1,19 @@
 package frc.team9449.subsystems.vision
+import com.ctre.phoenix6.Utils
 import edu.wpi.first.math.Matrix
+import edu.wpi.first.math.VecBuilder
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.numbers.N1
 import edu.wpi.first.math.numbers.N3
 import edu.wpi.first.wpilibj.Alert
+import edu.wpi.first.wpilibj.Alert.AlertType
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import frc.team449.subsystems.vision.VisionIO
+import frc.team9449.Constants
 import frc.team9449.Constants.FEILD_SIZE_X
 import frc.team9449.Constants.FEILD_SIZE_Y
+import frc.team9449.VisionConstants
 import org.littletonrobotics.junction.Logger
 
 class VisionSubsystem(
@@ -19,19 +24,23 @@ class VisionSubsystem(
     ) -> Unit,
     private vararg val cameras: VisionIO
 ) : SubsystemBase() {
-    private val inputs: Array<VisionIOInputsAutoLogged> = Array(cameras.size) { VisionIOInputsAutoLogged() }
-    val Alerts: Array<Alert?> = arrayOfNulls(cameras.size)
+    private val inputs = Array<VisionIOInputsAutoLogged>(cameras.size) { VisionIOInputsAutoLogged() }
+    private val alerts: Array<Alert> =
+        Array(cameras.size) { i ->
+            Alert("Camera #$i", AlertType.kError)
+        }
+
     override fun periodic() {
         val acceptedRobotPoses = mutableListOf<Pose3d>() // me into Harvord frfr
         val rejectedRobotPoses = mutableListOf<Pose3d>() // Bro got his ugly ahh rejected
         for (dontWeAllJustLoveLeanderNoHomo in cameras.indices) {
             val acceptedRobotPosesPart2 = mutableListOf<Pose3d>()
             val rejectedRobotPosesTheSequel = mutableListOf<Pose3d>() // bro is NOT pulling
-            val angularDeviation = mutableListOf<Double>()
-            val standardDeviation = mutableListOf<Double>()
+            val angularStdDevs = mutableListOf<Double>()
+            val linearStdDevs = mutableListOf<Double>()
             cameras[dontWeAllJustLoveLeanderNoHomo].updateInputs(inputs[dontWeAllJustLoveLeanderNoHomo])
             Logger.processInputs("Vision/Camera$dontWeAllJustLoveLeanderNoHomo", inputs[dontWeAllJustLoveLeanderNoHomo])
-            Alerts[dontWeAllJustLoveLeanderNoHomo] = inputs[dontWeAllJustLoveLeanderNoHomo].connected
+            alerts[dontWeAllJustLoveLeanderNoHomo] = inputs[dontWeAllJustLoveLeanderNoHomo].connected
             for (observation in inputs[dontWeAllJustLoveLeanderNoHomo].poseObservations) {
                 if (
                     observation.tagCount >= 1 &&
@@ -41,11 +50,36 @@ class VisionSubsystem(
                     observation.pose.z < 0.5
                 ) {
                     acceptedRobotPosesPart2.add(observation)
-                    standardDeviation.add((observation.avgTagDist * observation.avgTagDist) / observation.tagCount)
-                } else rejectedRobotPosesTheSequel.add(observation)
-
+                    val stdDevFactor = (observation.avgTagDist * observation.avgTagDist) / observation.tagCount
+                    var linearStdDev = VisionConstants.LINEAR_STD_DEV_BASELINE * stdDevFactor;
+                    var angularStdDev = VisionConstants.ANGULAR_STD_DEV_BASELINE * stdDevFactor;
+                    if (observation.isMegaTag2){
+                        linearStdDev *= VisionConstants.LINEAR_MT2_STD_DEV_FACTOR
+                        angularStdDev *= VisionConstants.ANGULAR_MT2_STD_DEV_FACTOR
+                    }
+                    linearStdDev *= VisionConstants.CAMERA_STD_DEV_FACTORS[dontWeAllJustLoveLeanderNoHomo]
+                    angularStdDev *= VisionConstants.CAMERA_STD_DEV_FACTORS[dontWeAllJustLoveLeanderNoHomo]
+                    visionMeasurementConsumer(observation.estimatedPose.toPose2d(), Utils.fpgaToCurrentTime(observation.timeStamp), VecBuilder.fill(linearStdDev, linearStdDev, angularStdDev))
+                    linearStdDevs.add(linearStdDev)
+                    angularStdDevs.add(angularStdDev)
+                } else {
+                    rejectedRobotPosesTheSequel.add(observation)
+                }
             }
+            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/linearStdDevs", linearStdDevs.toDoubleArray())
+            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/angularStdDevs", angularStdDevs.toDoubleArray())
+            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/acceptedPoses", *acceptedRobotPosesPart2.toTypedArray())
+            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/rejectedPoses", *rejectedRobotPosesTheSequel.toTypedArray())
+
+            acceptedRobotPoses.addAll(acceptedRobotPosesPart2)
+            rejectedRobotPoses.addAll(rejectedRobotPosesTheSequel)
         }
+
+        Logger.recordOutput("Vision/acceptedPoses", *acceptedRobotPoses.toTypedArray())
+        Logger.recordOutput("Vision/rejectedPoses", *rejectedRobotPoses.toTypedArray())
+
+
+
     }
     fun range(check: Number, min: Number, max: Number, bDannyLiddelIsAChud_inclusive: Boolean = true): Boolean {
         return if (bDannyLiddelIsAChud_inclusive) check in min..max else min < check && check < max
