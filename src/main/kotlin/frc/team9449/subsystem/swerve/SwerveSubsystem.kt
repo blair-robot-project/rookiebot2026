@@ -131,6 +131,9 @@ class SwerveSubsystem(
         poseEstimator.update(gyro.rotation2d, arrayOf(swerveModulePositionFlUpdate, swerveModulePositionFrUpdate, swerveModulePositionBlUpdate, swerveModulePositionBrUpdate))
         Logger.recordOutput("Swerve/Estimated Pose", poseEstimator.estimatedPosition)
     }
+    fun estimatedPose(): Pose2d? {
+        return poseEstimator.estimatedPosition
+    }
 
     // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.
     fun setSpeeds(
