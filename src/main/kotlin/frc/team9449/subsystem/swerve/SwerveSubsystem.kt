@@ -12,10 +12,12 @@ import edu.wpi.first.math.kinematics.SwerveModulePosition
 import edu.wpi.first.math.kinematics.SwerveModuleState
 import edu.wpi.first.math.numbers.N1
 import edu.wpi.first.math.numbers.N3
+import edu.wpi.first.units.Units.DegreesPerSecond
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import frc.team9449.RobotConstants
 import frc.team9449.SwerveDriveConstants
+import limelight.networktables.AngularVelocity3d
 import org.littletonrobotics.junction.Logger
 import java.util.function.DoubleSupplier
 
@@ -89,6 +91,12 @@ class SwerveSubsystem(
     }
     fun resetPose(pose: Pose2d) {
         poseEstimator.resetPose(pose)
+    }
+
+    fun getAngularVelocity (angVelo: AngularVelocity3d): AngularVelocity3d {
+        return AngularVelocity3d(DegreesPerSecond.of(gyro.rawAccelX.toDouble()), DegreesPerSecond.of(gyro.rawAccelY.toDouble()), DegreesPerSecond.of(
+            gyro.rawAccelZ.toDouble()
+        ))
     }
 
     override fun periodic() {
