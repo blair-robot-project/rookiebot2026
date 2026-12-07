@@ -8,9 +8,12 @@ import edu.wpi.first.wpilibj.RobotBase
 object Constants {
     val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
-    object AutoConstants
-    object VisionConstants
-    object FieldConstants
+    object AutoConstants{
+    }
+    object VisionConstants{
+    }
+    object FieldConstants{
+    }
 
     enum class Mode {
         REAL,
@@ -56,6 +59,7 @@ object Constants {
         const val MAX_LINEAR_SPEED = 4.0
         const val MAX_ROTATIONAL_SPEED = 2.0
     }
+
     object ManipConstants {
         val ROLLER_MOTOR_ID = 1
         val INTAKE_VOLTS = 6.0
