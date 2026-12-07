@@ -32,6 +32,20 @@ object SwerveDriveConstants {
     const val TURN_MOI = 1.0
     const val DRIVE_GEARING = 1.0
     const val TURN_GEARING = 1.0
+
+    // Constants for Auto align
+    const val X_PID_TOL = 0.1
+    const val Y_PID_TOL = 0.1
+    const val HEADING_PID_TOL = 0.1
+    const val X_PID_KP = 2.0
+    const val X_PID_KI = 0.1
+    const val X_PID_KD = 0.1
+    const val Y_PID_KP = 2.0
+    const val Y_PID_KI = 0.1
+    const val Y_PID_KD = 0.1
+    const val HEADING_PID_KP = 2.0
+    const val HEADING_PID_KI = 0.1
+    const val HEADING_PID_KD = 0.1
 }
 object RobotConstants {
     const val ROBOT_WIDTH = 0.7493

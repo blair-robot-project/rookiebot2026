@@ -94,9 +94,13 @@ class SwerveSubsystem(
     }
 
     fun getAngularVelocity(): AngularVelocity3d {
-        return AngularVelocity3d(DegreesPerSecond.of(gyro.rawAccelX.toDouble()), DegreesPerSecond.of(gyro.rawAccelY.toDouble()), DegreesPerSecond.of(
-            gyro.rawAccelZ.toDouble()
-        ))
+        return AngularVelocity3d(
+            DegreesPerSecond.of(gyro.rawAccelX.toDouble()),
+            DegreesPerSecond.of(gyro.rawAccelY.toDouble()),
+            DegreesPerSecond.of(
+                gyro.rawAccelZ.toDouble()
+            )
+        )
     }
 
     override fun periodic() {
@@ -139,7 +143,7 @@ class SwerveSubsystem(
         poseEstimator.update(gyro.rotation2d, arrayOf(swerveModulePositionFlUpdate, swerveModulePositionFrUpdate, swerveModulePositionBlUpdate, swerveModulePositionBrUpdate))
         Logger.recordOutput("Swerve/Estimated Pose", poseEstimator.estimatedPosition)
     }
-    fun estimatedPose(): Pose2d? {
+    fun estimatedPose(): Pose2d {
         return poseEstimator.estimatedPosition
     }
 
