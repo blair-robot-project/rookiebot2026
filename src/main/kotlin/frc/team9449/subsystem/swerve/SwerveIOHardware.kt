@@ -4,7 +4,7 @@ import com.revrobotics.spark.SparkLowLevel
 import com.revrobotics.spark.SparkMax
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.util.Units
-import frc.team9449.RobotConstants
+import frc.team9449.Constants.RobotConstants
 
 class SwerveIOHardware(turnID: Int, driveID: Int) : SwerveIO {
     private val turnMotor = SparkMax(turnID, SparkLowLevel.MotorType.kBrushless)
