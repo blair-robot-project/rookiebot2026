@@ -37,7 +37,7 @@ data class TargetObservations(
             }
 
             override fun getSize(): Int {
-                return Rotation2d.struct.size
+                return 2* Rotation2d.struct.size
             }
 
             override fun getSchema(): kotlin.String {
@@ -78,7 +78,7 @@ data class PoseObservations(
             }
 
             override fun getSize(): Int {
-                return Rotation2d.struct.size
+                return Pose3d.struct.size + 3 * 8 + 4 + 4*3
             }
 
             override fun getSchema(): kotlin.String {
@@ -90,6 +90,7 @@ data class PoseObservations(
                 buffer.putDouble(value.ambiguity)
                 buffer.putDouble(value.avgTagDist)
                 buffer.putInt(value.tagCount)
+                buffer.putInt(value.obsType.ordinal)
                 Pose3d.struct.pack(buffer, value.pose)
             }
 
@@ -99,7 +100,8 @@ data class PoseObservations(
                 val newavgTagDist = byteBuffer.getDouble()
                 val newtagCount = byteBuffer.getInt()
                 val newpose = Pose3d.struct.unpack(byteBuffer)
-                return PoseObservations(newpose, newTimeStamp, newamgibuity, newtagCount, newavgTagDist, PoseObservationType.PHOTONVISION)
+                val obsType = byteBuffer.getInt()
+                return PoseObservations(newpose, newTimeStamp, newamgibuity, newtagCount, newavgTagDist, PoseObservationType.entries[obsType])
             }
         }
     }

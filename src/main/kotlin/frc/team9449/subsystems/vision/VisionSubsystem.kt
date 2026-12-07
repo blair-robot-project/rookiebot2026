@@ -81,8 +81,7 @@ class VisionSubsystem(
 
 
     }
-    fun range(check: Number, min: Number, max: Number, bDannyLiddelIsAChud_inclusive: Boolean = true): Boolean {
+    fun range(check: Double, min: Double, max: Double, bDannyLiddelIsAChud_inclusive: Boolean = true): Boolean {
         return if (bDannyLiddelIsAChud_inclusive) check in min..max else min < check && check < max
     }
 }
-fun doNothing() {}
