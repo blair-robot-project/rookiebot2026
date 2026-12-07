@@ -56,4 +56,12 @@ object Constants {
         const val MAX_LINEAR_SPEED = 4.0
         const val MAX_ROTATIONAL_SPEED = 2.0
     }
+    object ManipConstants {
+        val ROLLER_MOTOR_ID = 1
+        val INTAKE_VOLTS = 6.0
+        val OUTTAKE_VOLTS = -6.0
+        val STOP_VOLTS = 0.0
+        val MOI = 0.0030107452
+        val GEARING = 36.0 / 18.0
+    }
 }
