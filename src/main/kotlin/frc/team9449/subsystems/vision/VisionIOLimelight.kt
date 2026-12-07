@@ -29,7 +29,7 @@ class VisionIOLimelight(
     init {
         limelight.getSettings()
             .withLimelightLEDMode(LimelightSettings.LEDMode.PipelineControl)
-            .withCameraOffset(Pose3d.kZero)
+            .withCameraOffset(offset)
             .save()
 
         limelight.settings.withImuMode(LimelightSettings.ImuMode.ExternalImu)
@@ -62,7 +62,7 @@ class VisionIOLimelight(
                     poseEst.avgTagAmbiguity,
                     poseEst.tagCount,
                     poseEst.avgTagDist,
-                    PoseObservationType.MEGATAG2,
+                    poseObservationTypes,
                 )
             )
         } else {
@@ -87,8 +87,7 @@ class VisionIOLimelight(
                 inputs.tagIds = IntArray(0)
             }
         } else {
-            inputs.connected = false
-            inputs.poseObservations = emptyArray()
+            inputs.latestTargetObservations = TargetObservations(Rotation2d.kZero, Rotation2d.kZero)
         }
     }
 }

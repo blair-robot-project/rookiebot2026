@@ -78,7 +78,7 @@ data class PoseObservations(
             }
 
             override fun getSize(): Int {
-                return Pose3d.struct.size + 3 * 8 + 4 + 4*3
+                return Pose3d.struct.size + 32
             }
 
             override fun getSchema(): kotlin.String {

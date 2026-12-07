@@ -8,6 +8,7 @@ import frc.team449.subsystems.vision.PoseObservations
 import frc.team449.subsystems.vision.TargetObservations
 import frc.team449.subsystems.vision.VisionIO
 import frc.team9449.Constants
+import frc.team9449.VisionConstants
 import org.photonvision.PhotonCamera
 
 open class VisionIOPhoton(Name: String, val Offset: Transform3d) : VisionIO {
@@ -62,12 +63,12 @@ open class VisionIOPhoton(Name: String, val Offset: Transform3d) : VisionIO {
             } else if (result.targets.isNotEmpty()) {
                 val target = result.targets[0]
 
-                val pose = Constants.VisionConstants.REBUILT_FIELD_LAYOUT.getTagPose(target.fiducialId)
+                val pose = VisionConstants.BUNNYBOTS_FIELD_LAYOUT.getTagPose(target.fiducialId)
 
                 if (pose.isPresent) {
                     val robotToCamera = Offset
                     val cameraToRobot = robotToCamera.inverse()
-                    val fieldToCamera: Transform3d = target.bestCameraToTarget
+                    val fieldToCamera = Transform3d(pose.get().translation, pose.get().rotation)
                     val fieldToRobot = fieldToCamera.plus(cameraToRobot)
                     val robotPose = Pose3d(fieldToRobot.translation, fieldToRobot.rotation)
 

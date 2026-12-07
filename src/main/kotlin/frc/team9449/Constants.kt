@@ -3,6 +3,7 @@ package frc.team9449
 import edu.wpi.first.apriltag.AprilTagFieldLayout
 import edu.wpi.first.apriltag.AprilTagFields
 import edu.wpi.first.math.geometry.Pose3d
+import edu.wpi.first.wpilibj.Filesystem
 import edu.wpi.first.wpilibj.RobotBase
 import frc.team9449.subsystems.vision.VisionSubsystem
 
@@ -16,9 +17,6 @@ object Constants {
     val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
     object AutoConstants
-    object VisionConstants {
-        val REBUILT_FIELD_LAYOUT: AprilTagFieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded)
-    }
     object FieldConstants
     val FEILD_SIZE_X: Double = 8.2296
     val FEILD_SIZE_Y: Double = 16.4592
@@ -45,4 +43,10 @@ object VisionConstants{
     val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d.kZero
     val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d.kZero
     val CAMERA_STD_DEV_FACTORS: DoubleArray = DoubleArray(NUM_CAMERAS){ 1.0 }
+    val BUNNYBOTS_FIELD_LAYOUT: AprilTagFieldLayout =
+        AprilTagFieldLayout(
+            Filesystem.getDeployDirectory().absolutePath + "/Bunnybots_2026.json",
+        )
 }
+
+
