@@ -8,8 +8,8 @@ import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.math.system.plant.LinearSystemId
 import edu.wpi.first.wpilibj.simulation.DCMotorSim
 import edu.wpi.first.wpilibj.simulation.RoboRioSim
-import frc.team9449.RobotConstants
-import frc.team9449.SwerveDriveConstants
+import frc.team9449.Constants.RobotConstants
+import frc.team9449.Constants.SwerveDriveConstants
 
 class SwerveIOSim(turnMotorID: Int, driveMotorID: Int) : SwerveIO {
 

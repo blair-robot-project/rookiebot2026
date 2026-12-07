@@ -5,7 +5,7 @@ import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.wpilibj2.command.Command
-import frc.team9449.SwerveDriveConstants
+import frc.team9449.Constants.SwerveDriveConstants
 
 class AutoAlign(
     private val drive: SwerveSubsystem,

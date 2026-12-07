@@ -15,8 +15,8 @@ import edu.wpi.first.math.numbers.N3
 import edu.wpi.first.units.Units.DegreesPerSecond
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
-import frc.team9449.RobotConstants
-import frc.team9449.SwerveDriveConstants
+import frc.team9449.Constants.RobotConstants
+import frc.team9449.Constants.SwerveDriveConstants
 import limelight.networktables.AngularVelocity3d
 import org.littletonrobotics.junction.Logger
 import java.util.function.DoubleSupplier
@@ -156,7 +156,7 @@ class SwerveSubsystem(
         run {
             val driveForward = forward.asDouble * RobotConstants.MAX_LINEAR_SPEED
             val driveSideways = sideways.asDouble * RobotConstants.MAX_LINEAR_SPEED
-            val driveRotation = rotation.asDouble * RobotConstants.MAX_LINEAR_SPEED
+            val driveRotation = rotation.asDouble * RobotConstants.MAX_ROTATIONAL_SPEED
 
             // Use the kinematics calculator to convert this to module states.
             val speeds = ChassisSpeeds(
