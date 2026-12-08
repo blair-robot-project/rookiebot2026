@@ -27,5 +27,6 @@ open class ArmIOHardware() : ArmIO {
     }
     companion object {
         val armMotorConfig: SparkBaseConfig = SparkMaxConfig().idleMode(SparkBaseConfig.IdleMode.kBrake).smartCurrentLimit(40)
+
     }
 }
