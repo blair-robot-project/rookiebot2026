@@ -26,7 +26,7 @@ open class ArmIOHardware() : ArmIO {
         armMotor.setVoltage(armVolt)
     }
     companion object {
-        val armMotorConfig: SparkBaseConfig = SparkMaxConfig().idleMode(SparkBaseConfig.IdleMode.kBrake).smartCurrentLimit(40)
+        val armMotorConfig: SparkBaseConfig = SparkMaxConfig().idleMode(SparkBaseConfig.IdleMode.kBrake).smartCurrentLimit(40).inverted(true)
 
     }
 }
