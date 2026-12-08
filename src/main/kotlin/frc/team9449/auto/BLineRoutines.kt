@@ -46,16 +46,14 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
     }
 
     private fun scorePantry(mirror: Boolean) : Command {
-        val builderReset = builder.withPoseReset {  }
-        val builderRegular = builder.withShouldMirror{ mirror }
+        val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
         return Commands.sequence(
-            // align drive modules
             // score in pantry
             builderReset.build(Path("caleb_exit_pantry.json"))
         )
     }
     private fun scoreOven(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset {  }
+        val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
         val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
             // align drive modules
@@ -64,14 +62,14 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         )
     }
     private fun leaveBoxOven(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset {  }
+        val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
         val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
             builderReset.build(Path("emily_oven.json"))
         )
     }
     private fun leaveBoxPantry(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset {  }
+        val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
         val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
             builderReset.build(Path("caleb_exit_pantry.json"))
