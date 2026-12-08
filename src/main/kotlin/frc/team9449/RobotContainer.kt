@@ -7,7 +7,7 @@ import frc.team9449.Constants.Mode
 import frc.team9449.subsystem.swerve.SwerveIOHardware
 import frc.team9449.subsystem.swerve.SwerveIOSim
 import frc.team9449.subsystem.swerve.SwerveSubsystem
-import frc.team9449.auto.BLineRoutines
+import frc.team9449.subsystem.auto.BLineRoutines
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
 object RobotContainer {

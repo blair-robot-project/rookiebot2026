@@ -1,25 +1,30 @@
-package frc.team9449.auto
+package frc.team9449.subsystem.auto
 
 import com.ctre.phoenix6.swerve.SwerveRequest
 import edu.wpi.first.math.controller.PIDController
+import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import frc.robot.lib.BLine.FollowPath
 import frc.robot.lib.BLine.Path
+import frc.team9449.subsystem.manip.ManipSubsystem
+import frc.team9449.subsystem.swerve.SwerveSubsystem
 import org.littletonrobotics.junction.Logger
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
-class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipSubsystem, private val arm: ArmSubsystem) {
+class BLineRoutines(private val drive: SwerveSubsystem, private val manip: ManipSubsystem, private val arm: ArmSubsystem) {
     private val rotationController = PIDController(1.0, 0.0, 1.0)
     private val translationController = PIDController(2.0, 0.0, 0.0)
     private val crosstrackController = PIDController(0.2, 0.0, 0.0)
     private val applyRobotSpeeds = SwerveRequest.ApplyRobotSpeeds()
     private val builder = FollowPath.Builder(
         drive,
+        {drive.poseEstimator},
         placeholder,
-        placeholder,
-        { speeds: ChassisSpeeds -> driveSubsystem.setControl(applyRobotSpeeds.withSpeeds(speeds)) },
+        { speeds: ChassisSpeeds -> drive.setSpeeds(
+            translationController.
+        ) },
         translationController,
         rotationController,
         crosstrackController
@@ -46,9 +51,10 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
     }
 
     private fun scorePantry(mirror: Boolean) : Command {
-        val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
+        val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror{ mirror }
         return Commands.sequence(
-            // score in pantry
+            // set arm at pantry level 1
+            manip.outtake(),
             builderReset.build(Path("caleb_exit_pantry.json"))
         )
     }
@@ -56,8 +62,8 @@ class BLineRoutines(private val drive: DriveSubsystem, private val manip: ManipS
         val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
         val builderRegular = builder.withShouldMirror{ mirror }
         return Commands.sequence(
-            // align drive modules
-            // score in oven
+            // set arm at oven angle
+            manip.outtake(),
             builderReset.build(Path("emily_oven.json"))
         )
     }
