@@ -21,9 +21,9 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     private val builder = FollowPath.Builder(
         drive,
         {drive.poseEstimator},
-        placeholder,
+        drive::robotRelativeSpeeds,
         { speeds: ChassisSpeeds -> drive.setSpeeds(
-            translationController.
+            {speeds.vxMetersPerSecond}, {speeds.vxMetersPerSecond}, {speeds.omegaRadiansPerSecond}
         ) },
         translationController,
         rotationController,

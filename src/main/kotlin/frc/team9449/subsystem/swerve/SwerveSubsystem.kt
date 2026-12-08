@@ -1,5 +1,6 @@
 package frc.team9449.subsystem.swerve
 
+import com.ctre.phoenix6.swerve.jni.SwerveJNI
 import com.studica.frc.AHRS
 import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.controller.PIDController
@@ -49,6 +50,17 @@ class SwerveSubsystem(
         blLocation,
         brLocation
     )
+    private fun inputsToModuleStates(input: SwerveIOInputsAutoLogged): SwerveModuleState {
+        return SwerveModuleState(input.velocityDrive, input.angleTurn)
+    }
+    val robotRelativeSpeeds: ChassisSpeeds get() = kinematics.toChassisSpeeds(
+        inputsToModuleStates(inputsFL),
+        inputsToModuleStates(inputsFR),
+        inputsToModuleStates(inputsBL),
+        inputsToModuleStates(inputsBR)
+    )
+
+    val pose: Pose2d get() =
 
     val swerveModulePositionFl = SwerveModulePosition(inputsFL.DistanceMeters, inputsFL.angleTurn)
     val swerveModulePositionFr = SwerveModulePosition(inputsFR.DistanceMeters, inputsFR.angleTurn)
