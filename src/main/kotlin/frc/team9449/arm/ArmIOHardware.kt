@@ -1,32 +1,56 @@
 package frc.team9449.arm
 
-import com.revrobotics.spark.SparkLowLevel
-import com.revrobotics.spark.SparkMax
-import com.revrobotics.spark.config.SparkBaseConfig
-import com.revrobotics.spark.config.SparkMaxConfig
-import edu.wpi.first.math.util.Units
+import com.ctre.phoenix6.configs.Slot0Configs
+import com.ctre.phoenix6.configs.TalonFXConfiguration
+import com.ctre.phoenix6.controls.PositionVoltage
+import com.ctre.phoenix6.hardware.TalonFX
 import frc.team9449.ArmConstants
+import frc.team9449.ArmConstants.ARM_GEARING
+import frc.team9449.ArmConstants.ARM_MOTOR_ID
+import frc.team9449.ArmConstants.ArmInverted
+import frc.team9449.ArmConstants.ArmNeutralMode
+import frc.team9449.ArmConstants.STATOR_LIMIT
+import frc.team9449.ArmConstants.SUPPLY_LIMIT
+
 
 open class ArmIOHardware() : ArmIO {
 
-    private val armMotor = SparkMax(ArmConstants.ARM_MOTOR_ID, SparkLowLevel.MotorType.kBrushless)
-    init {
-        armMotor.apply { armMotorConfig }
+    val armMotor = TalonFX(ARM_MOTOR_ID)
+    init{
+        armMotor.configurator.apply{config}
     }
+    val armPositonRequests = PositionVoltage(0.0)
     override fun updateInputs(inputs: ArmIO.ArmIOInputs) {
-        val armMotorBusVolt = armMotor.busVoltage
-        val armMotorDutyCycle = armMotor.appliedOutput
-
-        inputs.armVelocity = Units.rotationsPerMinuteToRadiansPerSecond(armMotor.encoder.velocity)
-        inputs.armVoltage = armMotorBusVolt * armMotorDutyCycle
-        inputs.armAngle = Units.rotationsToRadians(armMotor.encoder.position)
+        inputs.armSuppluLimit = armMotor.supplyCurrent.valueAsDouble
+        inputs.armStatorLimit = armMotor.statorCurrent.valueAsDouble
+        inputs.armVelocity = armMotor.velocity.valueAsDouble
+        inputs.armVoltage = armMotor.motorVoltage.valueAsDouble
+        inputs.armAngle = armMotor.position.valueAsDouble
     }
 
-    override fun setArmVoltage(armVolt: Double) {
-        armMotor.setVoltage(armVolt)
+    override fun setArmPosition(armPosition: Double) {
+        armMotor.setControl(armPositonRequests.withPosition(armPosition))
     }
     companion object {
-        val armMotorConfig: SparkBaseConfig = SparkMaxConfig().idleMode(SparkBaseConfig.IdleMode.kBrake).smartCurrentLimit(40).inverted(true)
+        val config = TalonFXConfiguration().apply{
+            CurrentLimits.apply{SupplyCurrentLimit = SUPPLY_LIMIT
+        StatorCurrentLimit = STATOR_LIMIT}
+            MotorOutput.apply{
+                NeutralMode = ArmNeutralMode
+                Inverted = ArmInverted
+
+            }
+            Feedback.SensorToMechanismRatio = ARM_GEARING
+            Slot0 =
+                Slot0Configs().apply{
+                    kI = ArmConstants.ARM_KI
+                    kP = ArmConstants.ARM_KP
+                    kD = ArmConstants.ARM_KD
+
+                }
+
+        }
+
 
     }
 }

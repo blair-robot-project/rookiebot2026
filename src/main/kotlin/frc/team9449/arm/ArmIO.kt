@@ -11,7 +11,11 @@ interface ArmIO {
         @JvmField var armVoltage: Double = 0.0
 
         @JvmField var armAngle: Double = 0.0
+
+        @JvmField var armSuppluLimit: Double = 0.0
+
+        @JvmField var armStatorLimit: Double = 0.0
     }
     fun updateInputs(inputs: ArmIOInputs)
-    fun setArmVoltage(armVolt: Double)
+    fun setArmPosition(armPosition: Double)
 }
