@@ -26,9 +26,9 @@ class ArmIOSim : ArmIOHardware() {
     val armMotorSim = SparkMaxSim(SparkMax(ArmConstants.ARM_MOTOR_ID, SparkLowLevel.MotorType.kBrushless), DCMotor.getNEO(1))
     override fun updateInputs(inputs: ArmIO.ArmIOInputs) {
         super.updateInputs(inputs)
-        ArmSim.setInput(armMotorSim.appliedOutput*RoboRioSim.getVInVoltage())
+        ArmSim.setInput(armMotorSim.appliedOutput * RoboRioSim.getVInVoltage())
         ArmSim.update(0.02)
-        armMotorSim.iterate(ArmSim.velocityRadPerSec, RoboRioSim.getVInVoltage(),0.02)
+        armMotorSim.iterate(ArmSim.velocityRadPerSec, RoboRioSim.getVInVoltage(), 0.02)
     }
     // MOI 1.4517
     // Gearing 0.01171875 (14:64 16:64 12:56/ Top 56:12)

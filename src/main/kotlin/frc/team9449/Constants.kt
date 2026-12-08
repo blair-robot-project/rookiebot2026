@@ -22,8 +22,8 @@ object ArmConstants {
     const val ARM_MOI = 1.4517
     const val ARM_LENGTH = 0.1
     const val ARM_DISTANCE = 0.1
-    val ARM_MIN_ANGLE = Rotation2d(0.01).degrees
-    val ARM_MAX_ANGLE = Rotation2d(0.1).degrees
-    val ARM_START_ANGLE = Rotation2d(0.01).degrees
+    val ARM_MIN_ANGLE = Rotation2d(42.547).degrees
+    val ARM_MAX_ANGLE = Rotation2d(113.742).degrees
+    val ARM_START_ANGLE = Rotation2d(51.433).degrees
     // temp motor ID please change
 }
