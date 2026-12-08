@@ -1,6 +1,5 @@
 package frc.team9449.arm
 
-import edu.wpi.first.math.geometry.Rotation2d
 import org.littletonrobotics.junction.AutoLog
 
 interface ArmIO {
