@@ -4,13 +4,13 @@ import com.ctre.phoenix6.configs.Slot0Configs
 import com.ctre.phoenix6.configs.TalonFXConfiguration
 import com.ctre.phoenix6.controls.PositionVoltage
 import com.ctre.phoenix6.hardware.TalonFX
-import frc.team9449.ArmConstants
-import frc.team9449.ArmConstants.ARM_GEARING
-import frc.team9449.ArmConstants.ARM_MOTOR_ID
-import frc.team9449.ArmConstants.ArmInverted
-import frc.team9449.ArmConstants.ArmNeutralMode
-import frc.team9449.ArmConstants.STATOR_LIMIT
-import frc.team9449.ArmConstants.SUPPLY_LIMIT
+import frc.team9449.Constants.ArmConstants
+import frc.team9449.Constants.ArmConstants.ARM_GEARING
+import frc.team9449.Constants.ArmConstants.ARM_MOTOR_ID
+import frc.team9449.Constants.ArmConstants.ArmInverted
+import frc.team9449.Constants.ArmConstants.ArmNeutralMode
+import frc.team9449.Constants.ArmConstants.STATOR_LIMIT
+import frc.team9449.Constants.ArmConstants.SUPPLY_LIMIT
 
 open class ArmIOHardware() : ArmIO {
 

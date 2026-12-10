@@ -48,7 +48,6 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         registerEventTriggers()
     }
     private fun registerEventTriggers() {
-
     }
 
     private fun leaveBox(mirror: Boolean): Command {
@@ -89,8 +88,6 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
             manip.outtake(),
         )
     }
-
-
 
     fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
         chooser.addDefaultOption("Do Nothing", Commands.none())

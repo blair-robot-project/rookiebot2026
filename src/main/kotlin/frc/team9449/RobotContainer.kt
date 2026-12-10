@@ -3,23 +3,18 @@ package frc.team9449
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
-import frc.team449.subsystems.vision.VisionIOLimelight
 import frc.team9449.Constants.Mode
-import frc.team9449.subsystem.manip.ManipIOHardware
-import frc.team9449.subsystem.manip.ManipIOSim
-import frc.team9449.subsystem.manip.ManipSubsystem
 import frc.team9449.subsystem.arm.ArmIOHardware
 import frc.team9449.subsystem.arm.ArmIOSim
 import frc.team9449.subsystem.arm.ArmSubsystem
 import frc.team9449.subsystem.auto.BLineRoutines
+import frc.team9449.subsystem.manip.ManipIOHardware
+import frc.team9449.subsystem.manip.ManipIOSim
+import frc.team9449.subsystem.manip.ManipSubsystem
 import frc.team9449.subsystem.swerve.SwerveIOHardware
 import frc.team9449.subsystem.swerve.SwerveIOSim
 import frc.team9449.subsystem.swerve.SwerveSubsystem
-import frc.team9449.subsystem.vision.VisionIOPhotonSim
-import frc.team9449.subsystem.vision.VisionSubsystem
-import frc.team9449.Constants.VisionConstants
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
-
 
 object RobotContainer {
     val driveController: CommandXboxController = CommandXboxController(0)
@@ -69,38 +64,6 @@ object RobotContainer {
         }
     )
 
-    val vision: VisionSubsystem =
-        if (Constants.CURRENT_MODE == Constants.Mode.REAL) {
-            VisionSubsystem(
-                drive::addVisionMeasurement,
-                VisionIOLimelight(
-                    VisionConstants.CAMERA_ONE_NAME,
-                    { drive.estimatedPose() },
-                    { drive.angularVelocity },
-                    VisionConstants.ROBOT_TO_CAMERA_ONE
-                ),
-                VisionIOLimelight(
-                    VisionConstants.CAMERA_TWO_NAME,
-                    { drive.estimatedPose() },
-                    { drive.angularVelocity },
-                    VisionConstants.ROBOT_TO_CAMERA_TWO
-                )
-            )
-        } else {
-            VisionSubsystem(
-                drive::addVisionMeasurement,
-                VisionIOPhotonSim(
-                    VisionConstants.CAMERA_ONE_NAME,
-                    VisionConstants.ROBOT_TO_CAMERA_ONE,
-                    { drive.estimatedPose() }
-                ),
-                VisionIOPhotonSim(
-                    VisionConstants.CAMERA_ONE_NAME,
-                    VisionConstants.ROBOT_TO_CAMERA_TWO,
-                    { drive.estimatedPose() }
-                )
-            )
-        }
     val manip: ManipSubsystem = ManipSubsystem(
         when (Constants.CURRENT_MODE) {
             Mode.REAL -> ManipIOHardware()
