@@ -1,4 +1,4 @@
-package frc.team9449.arm
+package frc.team9449.subsystem.arm
 
 import com.ctre.phoenix6.configs.Slot0Configs
 import com.ctre.phoenix6.configs.TalonFXConfiguration

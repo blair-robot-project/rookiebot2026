@@ -8,9 +8,9 @@ import frc.team9449.Constants.Mode
 import frc.team9449.Manip.ManipIOHardware
 import frc.team9449.Manip.ManipIOSim
 import frc.team9449.Manip.ManipSubsystem
-import frc.team9449.arm.ArmIOHardware
-import frc.team9449.arm.ArmIOSim
-import frc.team9449.arm.ArmSubsystem
+import frc.team9449.subsystem.arm.ArmIOHardware
+import frc.team9449.subsystem.arm.ArmIOSim
+import frc.team9449.subsystem.arm.ArmSubsystem
 import frc.team9449.subsystem.auto.BLineRoutines
 import frc.team9449.subsystem.swerve.SwerveIOHardware
 import frc.team9449.subsystem.swerve.SwerveIOSim

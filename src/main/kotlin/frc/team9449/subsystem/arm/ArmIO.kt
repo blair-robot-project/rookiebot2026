@@ -1,4 +1,4 @@
-package frc.team9449.arm
+package frc.team9449.subsystem.arm
 
 import org.littletonrobotics.junction.AutoLog
 

@@ -1,4 +1,4 @@
-package frc.team9449.arm
+package frc.team9449.subsystem.arm
 
 import edu.wpi.first.math.system.plant.DCMotor
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim
