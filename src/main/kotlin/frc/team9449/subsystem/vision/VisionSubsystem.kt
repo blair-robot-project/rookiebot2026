@@ -1,4 +1,4 @@
-package frc.team9449.subsystems.vision
+package frc.team9449.subsystem.vision
 import com.ctre.phoenix6.Utils
 import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.VecBuilder
@@ -11,7 +11,6 @@ import edu.wpi.first.wpilibj.Alert.AlertType
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import frc.team449.subsystems.vision.PoseObservationType
 import frc.team449.subsystems.vision.VisionIO
-import frc.team9449.Constants
 import frc.team9449.Constants.FEILD_SIZE_X
 import frc.team9449.Constants.FEILD_SIZE_Y
 import frc.team9449.VisionConstants
@@ -52,9 +51,9 @@ class VisionSubsystem(
                 ) {
                     acceptedRobotPosesPart2.add(observation)
                     val stdDevFactor = (observation.avgTagDist * observation.avgTagDist) / observation.tagCount
-                    var linearStdDev = VisionConstants.LINEAR_STD_DEV_BASELINE * stdDevFactor;
-                    var angularStdDev = VisionConstants.ANGULAR_STD_DEV_BASELINE * stdDevFactor;
-                    if (observation.type == PoseObservationType.MEGATAG2){
+                    var linearStdDev = VisionConstants.LINEAR_STD_DEV_BASELINE * stdDevFactor
+                    var angularStdDev = VisionConstants.ANGULAR_STD_DEV_BASELINE * stdDevFactor
+                    if (observation.type == PoseObservationType.MEGATAG2) {
                         linearStdDev *= VisionConstants.LINEAR_MT2_STD_DEV_FACTOR
                         angularStdDev *= VisionConstants.ANGULAR_MT2_STD_DEV_FACTOR
                     }
@@ -79,9 +78,6 @@ class VisionSubsystem(
 
         Logger.recordOutput("Vision/acceptedPoses", *acceptedRobotPoses.toTypedArray())
         Logger.recordOutput("Vision/rejectedPoses", *rejectedRobotPoses.toTypedArray())
-
-
-
     }
     fun range(check: Double, min: Double, max: Double, bDannyLiddelIsAChud_inclusive: Boolean = true): Boolean {
         return if (bDannyLiddelIsAChud_inclusive) check in min..max else min < check && check < max

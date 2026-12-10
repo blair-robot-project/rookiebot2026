@@ -1,6 +1,5 @@
 package frc.team9449.subsystem.swerve
 
-import com.ctre.phoenix6.swerve.jni.SwerveJNI
 import com.studica.frc.AHRS
 import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.controller.PIDController
@@ -60,7 +59,7 @@ class SwerveSubsystem(
         inputsToModuleStates(inputsBR)
     )
 
-    val pose: Pose2d get() =
+//    val pose: Pose2d get() =
 
     val swerveModulePositionFl = SwerveModulePosition(inputsFL.DistanceMeters, inputsFL.angleTurn)
     val swerveModulePositionFr = SwerveModulePosition(inputsFR.DistanceMeters, inputsFR.angleTurn)

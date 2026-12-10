@@ -20,11 +20,15 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     private val applyRobotSpeeds = SwerveRequest.ApplyRobotSpeeds()
     private val builder = FollowPath.Builder(
         drive,
-        {drive.poseEstimator},
+        { drive.poseEstimator },
         drive::robotRelativeSpeeds,
-        { speeds: ChassisSpeeds -> drive.setSpeeds(
-            {speeds.vxMetersPerSecond}, {speeds.vxMetersPerSecond}, {speeds.omegaRadiansPerSecond}
-        ) },
+        { speeds: ChassisSpeeds ->
+            drive.setSpeeds(
+                { speeds.vxMetersPerSecond },
+                { speeds.vxMetersPerSecond },
+                { speeds.omegaRadiansPerSecond }
+            )
+        },
         translationController,
         rotationController,
         crosstrackController
@@ -50,8 +54,8 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         FollowPath.registerEventTrigger("liftL3", arm.level3Command())
     }
 
-    private fun scorePantry(mirror: Boolean) : Command {
-        val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror{ mirror }
+    private fun scorePantry(mirror: Boolean): Command {
+        val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
             // set arm at pantry level 1
             manip.outtake(),
@@ -59,8 +63,8 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         )
     }
     private fun scoreOven(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
-        val builderRegular = builder.withShouldMirror{ mirror }
+        val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
+        val builderRegular = builder.withShouldMirror { mirror }
         return Commands.sequence(
             // set arm at oven angle
             manip.outtake(),
@@ -68,15 +72,15 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         )
     }
     private fun leaveBoxOven(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
-        val builderRegular = builder.withShouldMirror{ mirror }
+        val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
+        val builderRegular = builder.withShouldMirror { mirror }
         return Commands.sequence(
             builderReset.build(Path("emily_oven.json"))
         )
     }
     private fun leaveBoxPantry(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset {  }.withShouldMirror{ mirror }
-        val builderRegular = builder.withShouldMirror{ mirror }
+        val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
+        val builderRegular = builder.withShouldMirror { mirror }
         return Commands.sequence(
             builderReset.build(Path("caleb_exit_pantry.json"))
         )
@@ -91,7 +95,5 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         chooser.addOption("Blue Leave Box From Oven", leaveBoxOven(false))
         chooser.addOption("Red Leave Box From Pantry", leaveBoxPantry(true))
         chooser.addOption("Blue Leave Box From Pantry", leaveBoxPantry(false))
-
     }
 }
-
