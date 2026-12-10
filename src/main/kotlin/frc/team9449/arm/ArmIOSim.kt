@@ -1,13 +1,8 @@
 package frc.team9449.arm
 
-import com.revrobotics.sim.SparkMaxSim
-import com.revrobotics.spark.SparkLowLevel
-import com.revrobotics.spark.SparkMax
 import edu.wpi.first.math.system.plant.DCMotor
-import edu.wpi.first.wpilibj.simulation.RoboRioSim
 import edu.wpi.first.wpilibj.simulation.SingleJointedArmSim
 import frc.team9449.ArmConstants
-import frc.team9449.ArmConstants.ARM_MOTOR_ID
 
 class ArmIOSim : ArmIOHardware() {
 
@@ -28,6 +23,5 @@ class ArmIOSim : ArmIOHardware() {
         super.updateInputs(inputs)
         ArmSim.setInput(armMotorSim.motorVoltage)
         ArmSim.update(0.02)
-
     }
 }

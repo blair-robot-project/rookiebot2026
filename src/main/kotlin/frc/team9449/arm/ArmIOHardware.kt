@@ -12,12 +12,11 @@ import frc.team9449.ArmConstants.ArmNeutralMode
 import frc.team9449.ArmConstants.STATOR_LIMIT
 import frc.team9449.ArmConstants.SUPPLY_LIMIT
 
-
 open class ArmIOHardware() : ArmIO {
 
     val armMotor = TalonFX(ARM_MOTOR_ID)
-    init{
-        armMotor.configurator.apply{config}
+    init {
+        armMotor.configurator.apply { config }
     }
     val armPositonRequests = PositionVoltage(0.0)
     override fun updateInputs(inputs: ArmIO.ArmIOInputs) {
@@ -32,25 +31,22 @@ open class ArmIOHardware() : ArmIO {
         armMotor.setControl(armPositonRequests.withPosition(armPosition))
     }
     companion object {
-        val config = TalonFXConfiguration().apply{
-            CurrentLimits.apply{SupplyCurrentLimit = SUPPLY_LIMIT
-        StatorCurrentLimit = STATOR_LIMIT}
-            MotorOutput.apply{
+        val config = TalonFXConfiguration().apply {
+            CurrentLimits.apply {
+                SupplyCurrentLimit = SUPPLY_LIMIT
+                StatorCurrentLimit = STATOR_LIMIT
+            }
+            MotorOutput.apply {
                 NeutralMode = ArmNeutralMode
                 Inverted = ArmInverted
-
             }
             Feedback.SensorToMechanismRatio = ARM_GEARING
             Slot0 =
-                Slot0Configs().apply{
+                Slot0Configs().apply {
                     kI = ArmConstants.ARM_KI
                     kP = ArmConstants.ARM_KP
                     kD = ArmConstants.ARM_KD
-
                 }
-
         }
-
-
     }
 }

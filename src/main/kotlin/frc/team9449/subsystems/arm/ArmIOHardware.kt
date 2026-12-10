@@ -4,7 +4,6 @@ import com.revrobotics.spark.SparkLowLevel
 import com.revrobotics.spark.SparkMax
 import com.revrobotics.spark.config.SparkBaseConfig
 import com.revrobotics.spark.config.SparkMaxConfig
-import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.util.Units
 import frc.team9449.ArmConstants
 import frc.team9449.subsystems.arm.ArmIO
