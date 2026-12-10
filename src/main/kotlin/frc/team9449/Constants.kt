@@ -8,12 +8,30 @@ import edu.wpi.first.wpilibj.RobotBase
 object Constants {
     val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
-    object AutoConstants
-    object VisionConstants
-    object FieldConstants
-}
+    object AutoConstants {
+
+    }
+
+    object VisionConstants {
+
+    }
+
+    object FieldConstants {
+
+    }
+
+    object ManipConstants {
+        val ROLLER_MOTOR_ID = 1
+        val INTAKE_VOLTS = 6.0
+        val OUTTAKE_VOLTS = -6.0
+        val STOP_VOLTS = 0.0
+        val MOI = 0.0030107452
+        val GEARING = 36.0 / 18.0
+    }
+
+
 enum class Mode {
-    REAL, SIM, REPLAY
+    REAL,SIM, REPLAY
 }
 object ArmConstants {
     const val ARM_KI = 0.0
@@ -31,4 +49,5 @@ object ArmConstants {
     val ARM_MAX_ANGLE = Rotation2d(113.742).degrees
     val ARM_START_ANGLE = Rotation2d(51.433).degrees
     // temp motor ID please change
+}
 }
