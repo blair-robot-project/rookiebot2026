@@ -101,6 +101,8 @@ object Constants {
         const val SUPPLY_LIMIT = 40.0
         const val STATOR_LIMIT = 80.0
         const val PANTRY_LEVEL_1_ARM_POSITON = 0.0 //TODO: set to proper value
+        const val PANTRY_LEVEL_2_ARM_POSITON = 0.0 //TODO: set to proper value
+        const val PANTRY_LEVEL_3_ARM_POSITON = 0.0 //TODO: set to proper value
         const val OVEN_ARM_POSITON = 0.0 //TODO: set to proper value
         val ArmNeutralMode = NeutralModeValue.Brake
         val ArmInverted = InvertedValue.CounterClockwise_Positive

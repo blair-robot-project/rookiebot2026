@@ -51,48 +51,57 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
 
     }
 
-    private fun scorePantry(mirror: Boolean): Command {
+    private fun leaveBox(mirror: Boolean): Command {
+        val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
+        return Commands.sequence(
+        )
+    }
+
+    private fun scorePantryAndLeave(mirror: Boolean, armPosition: Double): Command {
         val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
-            // set arm at pantry level 1
-            arm.setPosition(Constants.ArmConstants.PANTRY_LEVEL_1_ARM_POSITON),
+            arm.setPosition(armPosition),
             manip.outtake(),
             builderReset.build(Path("caleb_exit_pantry.json"))
         )
     }
-    private fun scoreOven(mirror: Boolean): Command {
+
+    private fun scoreOvenAndLeave(mirror: Boolean): Command {
         val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
-        val builderRegular = builder.withShouldMirror { mirror }
         return Commands.sequence(
-            // set arm at oven angle
             arm.setPosition(Constants.ArmConstants.OVEN_ARM_POSITON),
             manip.outtake(),
             builderReset.build(Path("emily_oven.json"))
         )
     }
-    private fun leaveBoxOven(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
-        val builderRegular = builder.withShouldMirror { mirror }
+
+    private fun scorePantryAndStay(armPosition: Double): Command {
         return Commands.sequence(
-            builderReset.build(Path("emily_oven.json"))
+            arm.setPosition(armPosition),
+            manip.outtake(),
         )
     }
-    private fun leaveBoxPantry(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
-        val builderRegular = builder.withShouldMirror { mirror }
+
+    private fun scoreOvenAndStay(): Command {
         return Commands.sequence(
-            builderReset.build(Path("caleb_exit_pantry.json"))
+            arm.setPosition(Constants.ArmConstants.OVEN_ARM_POSITON),
+            manip.outtake(),
         )
     }
+
+
+
     fun autoChooser(chooser: LoggedDashboardChooser<Command>) {
         chooser.addDefaultOption("Do Nothing", Commands.none())
-        chooser.addOption("Red Score Pantry", scorePantry(true))
-        chooser.addOption("Blue Score Pantry", scorePantry(false))
-        chooser.addOption("Red Score Oven", scoreOven(true))
-        chooser.addOption("Blue Score Oven", scoreOven(false))
-        chooser.addOption("Red Leave Box From Oven", leaveBoxOven(true))
-        chooser.addOption("Blue Leave Box From Oven", leaveBoxOven(false))
-        chooser.addOption("Red Leave Box From Pantry", leaveBoxPantry(true))
-        chooser.addOption("Blue Leave Box From Pantry", leaveBoxPantry(false))
+        chooser.addOption("[RED] Leave Box (no scoring)", leaveBox(true))
+        chooser.addOption("[BLUE] Leave Box (no scoring)", leaveBox(false))
+        chooser.addOption("[RED] Score Oven", scoreOvenAndLeave(true))
+        chooser.addOption("[BLUE] Score Oven", scoreOvenAndLeave(false))
+        chooser.addOption("[RED] Score Pantry (level 1)", scorePantryAndLeave(true, Constants.ArmConstants.PANTRY_LEVEL_1_ARM_POSITON))
+        chooser.addOption("[BLUE] Score Pantry (level 1)", scorePantryAndLeave(false, Constants.ArmConstants.PANTRY_LEVEL_1_ARM_POSITON))
+        chooser.addOption("[RED] Score Pantry (level 2)", scorePantryAndLeave(true, Constants.ArmConstants.PANTRY_LEVEL_2_ARM_POSITON))
+        chooser.addOption("[BLUE] Score Pantry (level 2)", scorePantryAndLeave(false, Constants.ArmConstants.PANTRY_LEVEL_2_ARM_POSITON))
+        chooser.addOption("Score Oven And Stay (doesn't move)", scoreOvenAndStay())
+        chooser.addOption("Score Pantry And Stay (level 1; doesn't move)", scorePantryAndStay(Constants.ArmConstants.PANTRY_LEVEL_1_ARM_POSITON))
     }
 }
