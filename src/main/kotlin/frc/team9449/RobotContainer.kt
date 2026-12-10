@@ -5,6 +5,8 @@ import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team449.subsystems.vision.VisionIOLimelight
 import frc.team9449.Constants.Mode
+import frc.team9449.arm.ArmIOHardware
+import frc.team9449.arm.ArmSubsystem
 import frc.team9449.subsystem.auto.BLineRoutines
 import frc.team9449.subsystem.swerve.SwerveIOHardware
 import frc.team9449.subsystem.swerve.SwerveIOSim
@@ -12,6 +14,12 @@ import frc.team9449.subsystem.swerve.SwerveSubsystem
 import frc.team9449.subsystem.vision.VisionIOPhotonSim
 import frc.team9449.subsystem.vision.VisionSubsystem
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
+import frc.team9449.arm.ArmIOHardware
+import frc.team9449.arm.ArmIOSim
+import frc.team9449.arm.ArmSubsystem
+import frc.team9449.Manip.ManipIOHardware
+import frc.team9449.Manip.ManipIOSim
+import frc.team9449.Manip.ManipSubsystem
 
 object RobotContainer {
     val driveController: CommandXboxController = CommandXboxController(0)
@@ -47,6 +55,20 @@ object RobotContainer {
                 )
             }
         }
+    val arm: ArmSubsystem = ArmSubsystem(
+        when (Constants.CURRENT_MODE) {
+            Mode.REAL -> {
+                ArmIOHardware()
+            }
+            Mode.SIM -> {
+                ArmIOSim()
+            }
+            Mode.REPLAY -> {
+                ArmIOSim()
+            }
+        }
+    )
+
     val vision: VisionSubsystem =
         if (Constants.CURRENT_MODE == Constants.Mode.REAL) {
             VisionSubsystem(
@@ -79,8 +101,13 @@ object RobotContainer {
                 )
             )
         }
-    private val manip = ManipSubsystem(ManipIOHardware())
-    private val arm = ArmSubsystem(ArmIOHardware())
+    val manip: ManipSubsystem = ManipSubsystem(
+        when (Constants.CURRENT_MODE) {
+            Mode.REAL -> ManipIOHardware()
+            Mode.SIM -> ManipIOSim()
+            Mode.REPLAY -> ManipIOSim()
+        },
+    )
     val routines = BLineRoutines(drive, manip, arm)
     val autoChooser = LoggedDashboardChooser<Command>("Auto Choices")
 }
