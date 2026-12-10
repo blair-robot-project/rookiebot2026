@@ -52,7 +52,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     }
 
     private fun leaveBox(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
+        val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
             builderReset.build(Path("jayden_leave_box.json"))
         )
@@ -68,7 +68,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     }
 
     private fun scoreOvenAndLeave(mirror: Boolean): Command {
-        val builderReset = builder.withPoseReset { }.withShouldMirror { mirror }
+        val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
             arm.setPosition(Constants.ArmConstants.OVEN_ARM_POSITON),
             manip.outtake(),
