@@ -100,6 +100,8 @@ object Constants {
         const val ARM_LENGTH = 0.913
         const val SUPPLY_LIMIT = 40.0
         const val STATOR_LIMIT = 80.0
+        const val PANTRY_LEVEL_1_ARM_POSITON = 0.0 //TODO: set to proper value
+        const val OVEN_ARM_POSITON = 0.0 //TODO: set to proper value
         val ArmNeutralMode = NeutralModeValue.Brake
         val ArmInverted = InvertedValue.CounterClockwise_Positive
         val ARM_MIN_ANGLE = Rotation2d(42.547).degrees

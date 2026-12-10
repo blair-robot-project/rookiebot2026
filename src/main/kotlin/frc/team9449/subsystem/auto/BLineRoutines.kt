@@ -8,6 +8,8 @@ import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import frc.robot.lib.BLine.FollowPath
 import frc.robot.lib.BLine.Path
+import frc.team9449.Constants
+import frc.team9449.subsystem.arm.ArmSubsystem
 import frc.team9449.subsystem.manip.ManipSubsystem
 import frc.team9449.subsystem.swerve.SwerveSubsystem
 import org.littletonrobotics.junction.Logger
@@ -20,7 +22,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     private val applyRobotSpeeds = SwerveRequest.ApplyRobotSpeeds()
     private val builder = FollowPath.Builder(
         drive,
-        { drive.poseEstimator },
+        { drive.estimatedPose() },
         drive::robotRelativeSpeeds,
         { speeds: ChassisSpeeds ->
             drive.setSpeeds(
@@ -46,18 +48,14 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         registerEventTriggers()
     }
     private fun registerEventTriggers() {
-        FollowPath.registerEventTrigger("manipUp", manip.upCommand())
-        FollowPath.registerEventTrigger("manipDown", manip.downCommand())
 
-        FollowPath.registerEventTrigger("liftL1", arm.level1Command())
-        FollowPath.registerEventTrigger("liftL2", arm.level2Command())
-        FollowPath.registerEventTrigger("liftL3", arm.level3Command())
     }
 
     private fun scorePantry(mirror: Boolean): Command {
         val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
             // set arm at pantry level 1
+            arm.setPosition(Constants.ArmConstants.PANTRY_LEVEL_1_ARM_POSITON),
             manip.outtake(),
             builderReset.build(Path("caleb_exit_pantry.json"))
         )
@@ -67,6 +65,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         val builderRegular = builder.withShouldMirror { mirror }
         return Commands.sequence(
             // set arm at oven angle
+            arm.setPosition(Constants.ArmConstants.OVEN_ARM_POSITON),
             manip.outtake(),
             builderReset.build(Path("emily_oven.json"))
         )

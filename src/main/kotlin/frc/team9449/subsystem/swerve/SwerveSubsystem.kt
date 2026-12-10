@@ -59,8 +59,6 @@ class SwerveSubsystem(
         inputsToModuleStates(inputsBR)
     )
 
-//    val pose: Pose2d get() =
-
     val swerveModulePositionFl = SwerveModulePosition(inputsFL.DistanceMeters, inputsFL.angleTurn)
     val swerveModulePositionFr = SwerveModulePosition(inputsFR.DistanceMeters, inputsFR.angleTurn)
     val swerveModulePositionBl = SwerveModulePosition(inputsBL.DistanceMeters, inputsBL.angleTurn)
