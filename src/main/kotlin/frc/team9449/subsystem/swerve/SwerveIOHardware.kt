@@ -37,7 +37,7 @@ class SwerveIOHardware(turnID: Int, driveID: Int, turnEncoderID: Int) : SwerveIO
     override fun updateInputs(inputs: SwerveIO.SwerveIOInputs) {
         inputs.velocityTurn = (Units.rotationsPerMinuteToRadiansPerSecond(turnMotor.encoder.velocity)) / SwerveDriveConstants.TURN_GEARING
         inputs.turnVolt = turnMotor.appliedOutput * turnMotor.busVoltage
-        inputs.angleTurn = (Rotation2d(angleModulus(Units.rotationsToRadians(turnEncoder.get())))) / SwerveDriveConstants.TURN_GEARING
+        inputs.angleTurn = (Rotation2d(angleModulus(Units.rotationsToRadians(turnEncoder.get()) / SwerveDriveConstants.TURN_GEARING)))
         inputs.velocityDrive = (Units.rotationsPerMinuteToRadiansPerSecond(driveMotor.encoder.velocity)) / SwerveDriveConstants.DRIVE_GEARING
         inputs.driveVolt = driveMotor.appliedOutput * driveMotor.busVoltage
         inputs.DistanceMeters = (driveMotor.encoder.position * (Math.PI * RobotConstants.WHEEL_DIAMETER_METERS)) / SwerveDriveConstants.DRIVE_GEARING
