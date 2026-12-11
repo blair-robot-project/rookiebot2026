@@ -3,6 +3,7 @@ package frc.team9449
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.geometry.Translation2d
+import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 
 object Constants {
@@ -20,7 +21,7 @@ object Constants {
 
     object SwerveDriveConstants {
 
-        const val TURN_KP = 0.8
+        const val TURN_KP = 1.25
         const val TURN_KI = 0.0
         const val TURN_KD = 0.06
         const val DRIVE_KP = 0.01
@@ -48,13 +49,24 @@ object Constants {
         const val HEADING_PID_KI = 0.1
         const val HEADING_PID_KD = 0.1
     }
+    object AutoAlignConstants{
+        // Red team
+        val redDepotDrive= Pose2d(0.62,1.05, Rotation2d(Units.degreesToRadians(-90.0)))
+        val redOven = Pose2d(15.91,3.15, Rotation2d(0.0))
+        val redDepotAlliance = Pose2d(4.06,0.56, Rotation2d(0.0))
+        //Blue team
+        val blueDepotDrive = Pose2d(15.83,1.11, Rotation2d(Units.degreesToRadians(90.0)))
+        val blueOven = Pose2d(0.73,3.12, Rotation2d(0.0))
+        val blueDepotAlliance = Pose2d(12.45,0.54, Rotation2d(0.0))
+
+    }
 
     object RobotConstants {
         const val ROBOT_WIDTH = 0.7493
         const val ROBOT_LENGTH = 0.7493
         const val WHEEL_DIAMETER_METERS = 0.10033
         const val MAX_LINEAR_SPEED = 8.0
-        const val MAX_ROTATIONAL_SPEED = 4.0
+        const val MAX_ROTATIONAL_SPEED = 6.0
     }
 
     object ManipConstants {

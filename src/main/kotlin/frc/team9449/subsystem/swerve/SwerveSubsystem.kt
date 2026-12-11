@@ -169,7 +169,7 @@ class SwerveSubsystem(
         run {
             val driveForward = forward.asDouble * RobotConstants.MAX_LINEAR_SPEED
             val driveSideways = sideways.asDouble * RobotConstants.MAX_LINEAR_SPEED
-            val driveRotation = rotation.asDouble * RobotConstants.MAX_ROTATIONAL_SPEED
+            val driveRotation = -rotation.asDouble * RobotConstants.MAX_ROTATIONAL_SPEED
 
             // Use the kinematics calculator to convert this to module states.
             val speeds = ChassisSpeeds(

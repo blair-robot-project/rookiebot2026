@@ -15,15 +15,13 @@ class SwerveIOHardware(turnID: Int, driveID: Int, turnEncoderID: Int) : SwerveIO
     private val turnEncoder: DutyCycleEncoder
     init {
         if (turnID == 7) {
-            turnEncoder = DutyCycleEncoder(turnEncoderID, 1.0, Units.radiansToRotations(-0.45))
-            turnEncoder.setInverted(true)
+            turnEncoder = DutyCycleEncoder(turnEncoderID, 1.0, (Units.radiansToRotations(-1.35)))
         } else if (turnID == 1) {
-            turnEncoder = DutyCycleEncoder(turnEncoderID, 1.0, Units.radiansToRotations(-2.93))
-            turnEncoder.setInverted(true)
+            turnEncoder = DutyCycleEncoder(turnEncoderID, 1.0, Units.radiansToRotations(0.08))
         } else if (turnID == 5) {
-            turnEncoder = DutyCycleEncoder(turnEncoderID, 1.0, Units.radiansToRotations(3.12))
+            turnEncoder = DutyCycleEncoder(turnEncoderID, 1.0, Units.radiansToRotations(-0.14))
         } else {
-            turnEncoder = DutyCycleEncoder(turnEncoderID, 1.0, Units.radiansToRotations(3.14))
+            turnEncoder = DutyCycleEncoder(turnEncoderID, 1.0, Units.radiansToRotations(-1.33))
         }
     }
 
@@ -37,7 +35,7 @@ class SwerveIOHardware(turnID: Int, driveID: Int, turnEncoderID: Int) : SwerveIO
     override fun updateInputs(inputs: SwerveIO.SwerveIOInputs) {
         inputs.velocityTurn = (Units.rotationsPerMinuteToRadiansPerSecond(turnMotor.encoder.velocity)) / SwerveDriveConstants.TURN_GEARING
         inputs.turnVolt = turnMotor.appliedOutput * turnMotor.busVoltage
-        inputs.angleTurn = (Rotation2d(angleModulus(Units.rotationsToRadians(turnEncoder.get()) / SwerveDriveConstants.TURN_GEARING)))
+        inputs.angleTurn = Rotation2d(angleModulus(Units.rotationsToRadians(turnEncoder.get())))
         inputs.velocityDrive = (Units.rotationsPerMinuteToRadiansPerSecond(driveMotor.encoder.velocity)) / SwerveDriveConstants.DRIVE_GEARING
         inputs.driveVolt = driveMotor.appliedOutput * driveMotor.busVoltage
         inputs.DistanceMeters = (driveMotor.encoder.position * (Math.PI * RobotConstants.WHEEL_DIAMETER_METERS)) / SwerveDriveConstants.DRIVE_GEARING
