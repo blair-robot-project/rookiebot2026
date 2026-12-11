@@ -1,15 +1,18 @@
 package frc.team9449.subsystem.swerve
 
+import com.ctre.phoenix6.swerve.jni.SwerveJNI
 import com.studica.frc.AHRS
 import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.controller.PIDController
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator
 import edu.wpi.first.math.geometry.Pose2d
+import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics
 import edu.wpi.first.math.kinematics.SwerveModulePosition
 import edu.wpi.first.math.kinematics.SwerveModuleState
+import edu.wpi.first.math.kinematics.struct.SwerveModuleStateStruct
 import edu.wpi.first.math.numbers.N1
 import edu.wpi.first.math.numbers.N3
 import edu.wpi.first.units.Units.DegreesPerSecond
@@ -81,6 +84,11 @@ class SwerveSubsystem(
         brTurn.enableContinuousInput(-Math.PI, Math.PI)
         brTurn.setTolerance(SwerveDriveConstants.TURN_PID_TOLERANCE)
 
+        flTurn.setSetpoint(0.0)
+        frTurn.setSetpoint(0.0)
+        blTurn.setSetpoint(0.0)
+        brTurn.setSetpoint(0.0)
+
         flDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
         frDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
         blDrive.setTolerance(SwerveDriveConstants.DRIVE_PID_TOLERANCE)
@@ -114,6 +122,14 @@ class SwerveSubsystem(
         Logger.processInputs("Swerve/SwerveBL", inputsBL)
         Logger.processInputs("Swerve/SwerveBR", inputsBR)
         Logger.recordOutput("Swerve/GyroRotation", gyro.rotation2d)
+        Logger.recordOutput("Swerve/TurnSetpointFR",frTurn.setpoint)
+        Logger.recordOutput("Swerve/TurnSetpointFL",flTurn.setpoint)
+        Logger.recordOutput("Swerve/TurnSetpointBL",blTurn.setpoint)
+        Logger.recordOutput("Swerve/TurnSetpointBR",brTurn.setpoint)
+        Logger.recordOutput("Swerve/VelocitySetpointBR",brDrive.setpoint)
+        Logger.recordOutput("Swerve/VelocitySetpointBL",blDrive.setpoint)
+        Logger.recordOutput("Swerve/VelocitySetpointFR",frDrive.setpoint)
+        Logger.recordOutput("Swerve/VelocitySetpointFL",flDrive.setpoint)
 
         val flDriveVolt = flDrive.calculate(inputsFL.velocityDrive)
         val frDriveVolt = frDrive.calculate(inputsFR.velocityDrive)
@@ -139,6 +155,8 @@ class SwerveSubsystem(
         val swerveModulePositionFrUpdate = SwerveModulePosition(inputsFR.DistanceMeters, inputsFR.angleTurn)
         val swerveModulePositionBlUpdate = SwerveModulePosition(inputsBL.DistanceMeters, inputsBL.angleTurn)
         val swerveModulePositionBrUpdate = SwerveModulePosition(inputsBR.DistanceMeters, inputsBR.angleTurn)
+
+
 
         poseEstimator.update(gyro.rotation2d, arrayOf(swerveModulePositionFlUpdate, swerveModulePositionFrUpdate, swerveModulePositionBlUpdate, swerveModulePositionBrUpdate))
         Logger.recordOutput("Swerve/Estimated Pose", poseEstimator.estimatedPosition)
@@ -168,20 +186,22 @@ class SwerveSubsystem(
             val moduleStates = kinematics.toSwerveModuleStates(speeds)
 
             val flOptimized = SwerveModuleState.optimize(moduleStates[0], (inputsFL.angleTurn))
-            val flVelocity = flOptimized.speedMetersPerSecond * 2 * Math.PI / RobotConstants.WHEEL_DIAMETER_METERS
+            val flVelocity = flOptimized.speedMetersPerSecond * 2 / RobotConstants.WHEEL_DIAMETER_METERS
             val flAngle = flOptimized.angle.radians
 
             val frOptimized = SwerveModuleState.optimize(moduleStates[1], (inputsFR.angleTurn))
-            val frVelocity = frOptimized.speedMetersPerSecond * 2 * Math.PI / RobotConstants.WHEEL_DIAMETER_METERS
+            val frVelocity = frOptimized.speedMetersPerSecond * 2 / RobotConstants.WHEEL_DIAMETER_METERS
             val frAngle = frOptimized.angle.radians
 
             val blOptimized = SwerveModuleState.optimize(moduleStates[2], (inputsBL.angleTurn))
-            val blVelocity = blOptimized.speedMetersPerSecond * 2 * Math.PI / RobotConstants.WHEEL_DIAMETER_METERS
+            val blVelocity = blOptimized.speedMetersPerSecond * 2 / RobotConstants.WHEEL_DIAMETER_METERS
             val blAngle = blOptimized.angle.radians
 
             val brOptimized = SwerveModuleState.optimize(moduleStates[3], (inputsBR.angleTurn))
-            val brVelocity = brOptimized.speedMetersPerSecond * 2 * Math.PI / RobotConstants.WHEEL_DIAMETER_METERS
+            val brVelocity = brOptimized.speedMetersPerSecond * 2 / RobotConstants.WHEEL_DIAMETER_METERS
+            //val brVelocity = moduleStates[3].speedMetersPerSecond
             val brAngle = brOptimized.angle.radians
+            //val brAngle = moduleStates[3].angle.radians
 
             flDrive.setSetpoint(flVelocity)
             frDrive.setSetpoint(frVelocity)
