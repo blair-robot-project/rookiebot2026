@@ -17,10 +17,10 @@ object RobotContainer {
         when (Constants.CURRENT_MODE) {
             Mode.REAL -> {
                 SwerveSubsystem(
-                    SwerveIOHardware(1, 2,0),
-                    SwerveIOHardware(3, 4,1),
-                    SwerveIOHardware(5, 6,2),
-                    SwerveIOHardware(7, 8,3)
+                    SwerveIOHardware(1, 2, 0),
+                    SwerveIOHardware(3, 4, 1),
+                    SwerveIOHardware(5, 6, 2),
+                    SwerveIOHardware(7, 8, 3)
                 )
             }
 
