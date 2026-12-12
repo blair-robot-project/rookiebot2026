@@ -53,6 +53,9 @@ class Robot : LoggedRobot() {
         Logger.start()
     }
     override fun robotInit() {
+        ControllerBindings(
+            robotContainer
+        ).bindings()
         robotContainer.drive.defaultCommand = robotContainer.drive.setSpeeds(
             { MathUtil.applyDeadband(-robotContainer.driveController.leftY, 0.2) },
             { MathUtil.applyDeadband(-robotContainer.driveController.leftX, 0.2) },

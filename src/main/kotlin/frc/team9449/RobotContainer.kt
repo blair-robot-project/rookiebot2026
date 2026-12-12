@@ -4,6 +4,10 @@ import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team9449.Constants.Mode
+import frc.team9449.Manip.ManipIO
+import frc.team9449.Manip.ManipIOHardware
+import frc.team9449.Manip.ManipIOSim
+import frc.team9449.Manip.ManipSubsystem
 import frc.team9449.subsystem.swerve.SwerveIOHardware
 import frc.team9449.subsystem.swerve.SwerveIOSim
 import frc.team9449.subsystem.swerve.SwerveSubsystem
@@ -42,4 +46,14 @@ object RobotContainer {
                 )
             }
         }
+        val manip: ManipSubsystem = ManipSubsystem(
+            when (Constants.CURRENT_MODE) {
+                Mode.REAL -> ManipIOHardware()
+                Mode.SIM -> ManipIOSim()
+                Mode.REPLAY -> ManipIOSim()
+            }
+        )
+
+
+
 }
