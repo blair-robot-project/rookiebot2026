@@ -1,33 +1,80 @@
 package frc.team9449
 
+import edu.wpi.first.math.geometry.Pose2d
+import edu.wpi.first.math.geometry.Rotation2d
+import edu.wpi.first.math.geometry.Translation2d
+import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.RobotBase
 
 object Constants {
     val CURRENT_MODE = if (RobotBase.isReal()) Mode.REAL else Mode.SIM
 
-    object AutoConstants {
+    object AutoConstants
+    object VisionConstants
+    object FieldConstants
 
+    enum class Mode {
+        REAL,
+        SIM,
+        REPLAY
     }
 
-    object VisionConstants {
+    object SwerveDriveConstants {
 
+        const val TURN_KP = 1.25
+        const val TURN_KI = 0.0
+        const val TURN_KD = 0.06
+        const val DRIVE_KP = 0.01
+        const val DRIVE_KI = 0.0
+        const val DRIVE_KD = 0.0006
+        const val DRIVE_PID_TOLERANCE = 0.001
+        const val TURN_PID_TOLERANCE = 0.001
+        val INITIAL_POSE = Pose2d(Translation2d(3.0, 3.0), Rotation2d(3.0))
+        const val DRIVE_MOI = 0.01
+        const val TURN_MOI = 0.01
+        const val DRIVE_GEARING = 6.12
+        const val TURN_GEARING = 150.0 / 7.0
+
+        // Constants for Auto align
+        const val X_PID_TOL = 0.1
+        const val Y_PID_TOL = 0.1
+        const val HEADING_PID_TOL = 0.1
+        const val X_PID_KP = 2.0
+        const val X_PID_KI = 0.1
+        const val X_PID_KD = 0.1
+        const val Y_PID_KP = 2.0
+        const val Y_PID_KI = 0.1
+        const val Y_PID_KD = 0.1
+        const val HEADING_PID_KP = 2.0
+        const val HEADING_PID_KI = 0.1
+        const val HEADING_PID_KD = 0.1
+    }
+    object AutoAlignConstants {
+        // Red team
+        val redDepotDrive = Pose2d(0.62, 1.05, Rotation2d(Units.degreesToRadians(-90.0)))
+        val redOven = Pose2d(15.91, 3.15, Rotation2d(0.0))
+        val redDepotAlliance = Pose2d(4.06, 0.56, Rotation2d(0.0))
+
+        // Blue team
+        val blueDepotDrive = Pose2d(15.83, 1.11, Rotation2d(Units.degreesToRadians(90.0)))
+        val blueOven = Pose2d(0.73, 3.12, Rotation2d(0.0))
+        val blueDepotAlliance = Pose2d(12.45, 0.54, Rotation2d(0.0))
     }
 
-    object FieldConstants {
-
+    object RobotConstants {
+        const val ROBOT_WIDTH = 0.7493
+        const val ROBOT_LENGTH = 0.7493
+        const val WHEEL_DIAMETER_METERS = 0.10033
+        const val MAX_LINEAR_SPEED = 10.0 // if breaks its dannys fault
+        const val MAX_ROTATIONAL_SPEED = 6.0
     }
 
     object ManipConstants {
-        val ROLLER_MOTOR_ID = 1
-        val INTAKE_VOLTS = 6.0
-        val OUTTAKE_VOLTS = -6.0
-        val STOP_VOLTS = 0.0
-        val MOI = 0.0030107452
-        val GEARING = 36.0 / 18.0
+        const val ROLLER_MOTOR_ID = 9
+        const val INTAKE_VOLTS = 6.0
+        const val OUTTAKE_VOLTS = -6.0
+        const val STOP_VOLTS = 0.0
+        const val MOI = 0.0030107452
+        const val GEARING = 36.0 / 18.0
     }
-
 }
-enum class Mode {
-    REAL,SIM, REPLAY
-}
-
