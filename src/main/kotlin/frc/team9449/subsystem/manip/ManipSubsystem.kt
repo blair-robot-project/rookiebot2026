@@ -1,6 +1,5 @@
 package frc.team9449.subsystem.manip
 
-
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.SubsystemBase
 import frc.team9449.Constants
@@ -18,27 +17,9 @@ class ManipSubsystem(private val io: ManipIO) : SubsystemBase() {
         Logger.recordOutput("Manip/Manip set", rollerSetpoint)
     }
 
-    fun intake(voltage: Double = Constants.ManipConstants.INTAKE_VOLTS): Command =
-        startEnd(
-            {
-                rollerSetpoint = voltage
-                io.setRollerVolt(rollerSetpoint)
-            },
-            {
-                rollerSetpoint = Constants.ManipConstants.STOP_VOLTS
-                io.setRollerVolt(rollerSetpoint)
-            }
-        )
-
-    fun outtake(voltage: Double = Constants.ManipConstants.OUTTAKE_VOLTS): Command =
-        startEnd(
-            {
-                rollerSetpoint = voltage
-                io.setRollerVolt(rollerSetpoint)
-            },
-            {
-                rollerSetpoint = Constants.ManipConstants.STOP_VOLTS
-                io.setRollerVolt(rollerSetpoint)
-            }
-        )
+    fun setManipRollerVoltagte(voltage: Double): Command =
+        runOnce {
+            rollerSetpoint = voltage
+            io.setRollerVolt(rollerSetpoint)
+        }
 }

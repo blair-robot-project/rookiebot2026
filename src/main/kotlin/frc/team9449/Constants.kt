@@ -49,16 +49,16 @@ object Constants {
         const val HEADING_PID_KI = 0.1
         const val HEADING_PID_KD = 0.1
     }
-    object AutoAlignConstants{
+    object AutoAlignConstants {
         // Red team
-        val redDepotDrive= Pose2d(0.62,1.05, Rotation2d(Units.degreesToRadians(-90.0)))
-        val redOven = Pose2d(15.91,3.15, Rotation2d(0.0))
-        val redDepotAlliance = Pose2d(4.06,0.56, Rotation2d(0.0))
-        //Blue team
-        val blueDepotDrive = Pose2d(15.83,1.11, Rotation2d(Units.degreesToRadians(90.0)))
-        val blueOven = Pose2d(0.73,3.12, Rotation2d(0.0))
-        val blueDepotAlliance = Pose2d(12.45,0.54, Rotation2d(0.0))
+        val redDepotDrive = Pose2d(0.62, 1.05, Rotation2d(Units.degreesToRadians(-90.0)))
+        val redOven = Pose2d(15.91, 3.15, Rotation2d(0.0))
+        val redDepotAlliance = Pose2d(4.06, 0.56, Rotation2d(0.0))
 
+        // Blue team
+        val blueDepotDrive = Pose2d(15.83, 1.11, Rotation2d(Units.degreesToRadians(90.0)))
+        val blueOven = Pose2d(0.73, 3.12, Rotation2d(0.0))
+        val blueDepotAlliance = Pose2d(12.45, 0.54, Rotation2d(0.0))
     }
 
     object RobotConstants {
@@ -70,11 +70,11 @@ object Constants {
     }
 
     object ManipConstants {
-       const val ROLLER_MOTOR_ID = 9
-       const val INTAKE_VOLTS = 6.0
-       const val OUTTAKE_VOLTS = -6.0
-       const val STOP_VOLTS = 0.0
-       const val MOI = 0.0030107452
-       const val GEARING = 36.0 / 18.0
+        const val ROLLER_MOTOR_ID = 9
+        const val INTAKE_VOLTS = 6.0
+        const val OUTTAKE_VOLTS = -6.0
+        const val STOP_VOLTS = 0.0
+        const val MOI = 0.0030107452
+        const val GEARING = 36.0 / 18.0
     }
 }

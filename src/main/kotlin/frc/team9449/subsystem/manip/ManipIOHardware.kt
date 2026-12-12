@@ -24,7 +24,7 @@ open class ManipIOHardware() : ManipIO {
 
     companion object {
         val rollerConfig = SparkMaxConfig().apply {
-            inverted(false)
+            inverted(true)
             idleMode(IdleMode.kBrake)
             smartCurrentLimit(40)
         }
@@ -45,3 +45,4 @@ open class ManipIOHardware() : ManipIO {
 
 // Hello
 
+// Hi :D

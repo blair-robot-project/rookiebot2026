@@ -2,8 +2,6 @@ package frc.team9449
 import edu.wpi.first.hal.FRCNetComm
 import edu.wpi.first.hal.HAL
 import edu.wpi.first.math.MathUtil
-import edu.wpi.first.math.geometry.Pose2d
-import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.wpilibj.DriverStation
 import edu.wpi.first.wpilibj2.command.CommandScheduler
 import frc.team9449.subsystem.swerve.AutoAlign
@@ -16,25 +14,29 @@ class Robot : LoggedRobot() {
     override fun teleopPeriodic() {
         // Danny Liddel said this was enough so if anything blows up you can blame him.
         RobotContainer.driveController.leftBumper().onTrue(
-            if(DriverStation.getAlliance().orElse(DriverStation.Alliance.Red)== DriverStation.Alliance.Blue){
-            AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.blueDepotAlliance )
-                }else{
+            if (DriverStation.getAlliance().orElse(DriverStation.Alliance.Red) == DriverStation.Alliance.Blue) {
+                AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.blueDepotAlliance)
+            } else {
                 AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.redDepotAlliance)
-                })
+            }
+        )
         RobotContainer.driveController.leftTrigger().onTrue(
-            if(DriverStation.getAlliance().orElse(DriverStation.Alliance.Red)== DriverStation.Alliance.Blue){
-                AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.blueDepotDrive )
-            }else{
+            if (DriverStation.getAlliance().orElse(DriverStation.Alliance.Red) == DriverStation.Alliance.Blue) {
+                AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.blueDepotDrive)
+            } else {
                 AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.redDepotDrive)
-            })
+            }
+        )
         RobotContainer.driveController.x().onTrue(
-            if(DriverStation.getAlliance().orElse(DriverStation.Alliance.Red)== DriverStation.Alliance.Blue){
-                AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.blueOven )
-            }else{
+            if (DriverStation.getAlliance().orElse(DriverStation.Alliance.Red) == DriverStation.Alliance.Blue) {
+                AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.blueOven)
+            } else {
                 AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.redOven)
-            })
-        RobotContainer.driveController.rightTrigger().onTrue(RobotContainer.manip.intake(5.0))
-        RobotContainer.driveController.rightBumper().onTrue(RobotContainer.manip.outtake(-5.0))
+            }
+        )
+        // RobotContainer.driveController.rightTrigger().onTrue(RobotContainer.manip.setManipRollerVoltagte(5.0)).onFalse(RobotContainer.manip.setManipRollerVoltagte(0.0))
+        RobotContainer.driveController.rightTrigger().whileTrue(RobotContainer.manip.setManipRollerVoltagte(-5.0)).onFalse(RobotContainer.manip.setManipRollerVoltagte(0.0))
+        RobotContainer.driveController.rightBumper().whileTrue(RobotContainer.manip.setManipRollerVoltagte(5.0)).onFalse(RobotContainer.manip.setManipRollerVoltagte(0.0))
     }
     override fun teleopInit() {
         // Same again, blame Danny

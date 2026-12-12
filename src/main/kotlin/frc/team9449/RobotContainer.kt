@@ -4,11 +4,6 @@ import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team9449.Constants.Mode
-
-import frc.team9449.auto.BLineRoutines
-import frc.team9449.subsystem.arm.ArmIOHardware
-import frc.team9449.subsystem.arm.ArmIOSim
-import frc.team9449.subsystem.arm.ArmSubsystem
 import frc.team9449.subsystem.arm.Manip.ManipIOHardware
 import frc.team9449.subsystem.arm.Manip.ManipIOSim
 import frc.team9449.subsystem.manip.ManipSubsystem
@@ -51,13 +46,13 @@ object RobotContainer {
                 )
             }
         }
-        val manip: ManipSubsystem = ManipSubsystem(
-            when (Constants.CURRENT_MODE) {
-                Mode.REAL -> ManipIOHardware()
-                Mode.SIM -> ManipIOSim()
-                Mode.REPLAY -> ManipIOSim()
-            }
-        )
+    val manip: ManipSubsystem = ManipSubsystem(
+        when (Constants.CURRENT_MODE) {
+            Mode.REAL -> ManipIOHardware()
+            Mode.SIM -> ManipIOSim()
+            Mode.REPLAY -> ManipIOSim()
+        }
+    )
 
     val autoChooser = LoggedDashboardChooser<Command>("Auto Choices")
 }
