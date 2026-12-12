@@ -57,6 +57,7 @@ class Robot : LoggedRobot() {
     }
     override fun robotInit() {
         RobotContainer.operatorController.y().onTrue(RobotContainer.arm.setPosition(0.25))
+        ControllerBindings().bindings()
     }
     override fun autonomousInit() {}
 }

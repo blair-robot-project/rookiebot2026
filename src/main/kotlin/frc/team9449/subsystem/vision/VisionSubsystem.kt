@@ -41,7 +41,7 @@ class VisionSubsystem(
             val linearStdDevs = mutableListOf<Double>()
             cameras[dontWeAllJustLoveLeanderNoHomo].updateInputs(inputs[dontWeAllJustLoveLeanderNoHomo])
             Logger.processInputs("Vision/Camera$dontWeAllJustLoveLeanderNoHomo", inputs[dontWeAllJustLoveLeanderNoHomo])
-            alerts[dontWeAllJustLoveLeanderNoHomo] = inputs[dontWeAllJustLoveLeanderNoHomo].connected
+            alerts[dontWeAllJustLoveLeanderNoHomo].set(inputs[dontWeAllJustLoveLeanderNoHomo].connected)
             for (observation in inputs[dontWeAllJustLoveLeanderNoHomo].poseObservations) {
                 if (
                     observation.tagCount >= 1 &&
@@ -50,7 +50,7 @@ class VisionSubsystem(
                     range(observation.pose.y, 0.0, FEILD_SIZE_Y) &&
                     observation.pose.z < 0.5
                 ) {
-                    acceptedRobotPosesPart2.add(observation)
+                    acceptedRobotPosesPart2.add(observation.pose)
                     val stdDevFactor = (observation.avgTagDist * observation.avgTagDist) / observation.tagCount
                     var linearStdDev = VisionConstants.LINEAR_STD_DEV_BASELINE * stdDevFactor
                     var angularStdDev = VisionConstants.ANGULAR_STD_DEV_BASELINE * stdDevFactor
@@ -60,18 +60,18 @@ class VisionSubsystem(
                     }
                     linearStdDev *= VisionConstants.CAMERA_STD_DEV_FACTORS[dontWeAllJustLoveLeanderNoHomo]
                     angularStdDev *= VisionConstants.CAMERA_STD_DEV_FACTORS[dontWeAllJustLoveLeanderNoHomo]
-                    visionMeasurementConsumer(observation.pose.toPose2d(), Utils.fpgaToCurrentTime(observation.timeStamp), VecBuilder.fill(linearStdDev, linearStdDev, angularStdDev))
+                    visionMeasurementConsumer(observation.pose.toPose2d(), Utils.fpgaToCurrentTime(observation.timestamp), VecBuilder.fill(linearStdDev, linearStdDev, angularStdDev))
                     linearStdDevs.add(linearStdDev)
                     angularStdDevs.add(angularStdDev)
                 } else {
-                    rejectedRobotPosesTheSequel.add(observation)
+                    rejectedRobotPosesTheSequel.add(observation.pose)
                 }
             }
             Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/linearStdDevs", linearStdDevs.toDoubleArray())
             Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/angularStdDevs", angularStdDevs.toDoubleArray())
             Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/acceptedPoses", *acceptedRobotPosesPart2.toTypedArray())
             Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/rejectedPoses", *rejectedRobotPosesTheSequel.toTypedArray())
-            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/Yaw", inputs[dontWeAllJustLoveLeanderNoHomo].latestTargetObservations.tx)
+            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/Yaw", inputs[dontWeAllJustLoveLeanderNoHomo].latestTargetObservations.x_rot)
 
             acceptedRobotPoses.addAll(acceptedRobotPosesPart2)
             rejectedRobotPoses.addAll(rejectedRobotPosesTheSequel)
