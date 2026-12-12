@@ -36,7 +36,7 @@ class ControllerBindings() {
         RobotContainer.driveController.rightBumper().whileTrue(RobotContainer.manip.setManipRollerVoltagte(5.0))
         RobotContainer.driveController.povDown().onTrue(RobotContainer.manip.setManipRollerVoltagte(0.0))
         RobotContainer.driveController.a().onTrue(RobotContainer.arm.setPosition(-0.115))
-        RobotContainer.driveController.b().onTrue(RobotContainer.arm.setPosition(0.260498))
+        RobotContainer.driveController.b().onTrue(RobotContainer.arm.setPosition(0.260498-0.25))
         RobotContainer.driveController.y().onTrue(RobotContainer.arm.setPosition(0.328369))
         RobotContainer.driveController.x().onTrue(RobotContainer.arm.setPosition(0.085449))
         RobotContainer.driveController.y().onTrue(RobotContainer.arm.setVolts(1.0)).onFalse(RobotContainer.arm.setVolts(0.0))
