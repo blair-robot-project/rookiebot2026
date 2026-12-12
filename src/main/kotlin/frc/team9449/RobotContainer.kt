@@ -71,5 +71,36 @@ object RobotContainer {
         }
     )
 
+    val vision: VisionSubsystem =
+        if(Constants.CURRENT_MODE == Constants.Mode.REAL){
+            VisionSubsystem( drive::addVisionMeasurement,
+                VisionIOLimelight(VisionConstants.CAMERA_ONE_NAME,
+                    { drive.pose },
+                    { drive.angularVelocity },
+                    VisionConstants.ROBOT_TO_CAMERA_ONE
+                ),
+                VisionIOLimelight(
+                    VisionConstants.CAMERA_TWO_NAME,
+                    { drive.pose },
+                    { drive.angularVelocity },
+                    VisionConstants.ROBOT_TO_CAMERA_TWO
+                )
+            )
+        }
+        else{
+            VisionSubsystem( drive::addVisionMeasurement,
+                VisionIOPhotonSim(
+                    VisionConstants.CAMERA_ONE_NAME,
+                    VisionConstants.ROBOT_TO_CAMERA_ONE,
+                    { drive.pose }
+                ),
+                VisionIOPhotonSim(
+                    VisionConstants.CAMERA_ONE_NAME,
+                    VisionConstants.ROBOT_TO_CAMERA_TWO,
+                    { drive.pose }
+                )
+            )
+        }
+
     val autoChooser = LoggedDashboardChooser<Command>("Auto Choices")
 }
