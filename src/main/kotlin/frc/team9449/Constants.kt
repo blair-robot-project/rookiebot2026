@@ -65,7 +65,7 @@ object Constants {
         const val ROBOT_WIDTH = 0.7493
         const val ROBOT_LENGTH = 0.7493
         const val WHEEL_DIAMETER_METERS = 0.10033
-        const val MAX_LINEAR_SPEED = 8.0
+        const val MAX_LINEAR_SPEED = 10.0 // if breaks its dannys fault
         const val MAX_ROTATIONAL_SPEED = 6.0
     }
 
