@@ -33,6 +33,8 @@ class Robot : LoggedRobot() {
             }else{
                 AutoAlign(robotContainer.drive, Constants.AutoAlignConstants.redOven)
             })
+        RobotContainer.driveController.rightTrigger().onTrue(RobotContainer.manip.intake(5.0))
+        RobotContainer.driveController.rightBumper().onTrue(RobotContainer.manip.outtake(-5.0))
     }
     override fun teleopInit() {
         // Same again, blame Danny

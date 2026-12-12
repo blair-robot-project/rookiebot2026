@@ -4,14 +4,13 @@ import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
 import frc.team9449.Constants.Mode
-import frc.team9449.Manip.ManipSubsystem
+
 import frc.team9449.auto.BLineRoutines
 import frc.team9449.subsystem.arm.ArmIOHardware
 import frc.team9449.subsystem.arm.ArmIOSim
 import frc.team9449.subsystem.arm.ArmSubsystem
-import frc.team9449.subsystem.auto.BLineRoutines
-import frc.team9449.subsystem.manip.ManipIOHardware
-import frc.team9449.subsystem.manip.ManipIOSim
+import frc.team9449.subsystem.arm.Manip.ManipIOHardware
+import frc.team9449.subsystem.arm.Manip.ManipIOSim
 import frc.team9449.subsystem.manip.ManipSubsystem
 import frc.team9449.subsystem.swerve.SwerveIOHardware
 import frc.team9449.subsystem.swerve.SwerveIOSim
