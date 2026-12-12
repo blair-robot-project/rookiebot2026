@@ -5,6 +5,7 @@ import edu.wpi.first.math.Matrix
 import edu.wpi.first.math.controller.PIDController
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator
 import edu.wpi.first.math.geometry.Pose2d
+import edu.wpi.first.math.geometry.Rotation2d
 import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.math.kinematics.ChassisSpeeds
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics
@@ -57,7 +58,7 @@ class SwerveSubsystem(
 
     private val poseEstimator = SwerveDrivePoseEstimator(
         kinematics,
-        gyro.rotation2d,
+        Rotation2d.fromDegrees(gyro.fusedHeading.toDouble()),
         arrayOf(swerveModulePositionFl, swerveModulePositionFr, swerveModulePositionBl, swerveModulePositionBr),
         SwerveDriveConstants.INITIAL_POSE
     )
@@ -118,7 +119,7 @@ class SwerveSubsystem(
         Logger.processInputs("Swerve/SwerveFR", inputsFR)
         Logger.processInputs("Swerve/SwerveBL", inputsBL)
         Logger.processInputs("Swerve/SwerveBR", inputsBR)
-        Logger.recordOutput("Swerve/GyroRotation", gyro.rotation2d)
+        Logger.recordOutput("Swerve/GyroRotation", Rotation2d.fromDegrees(gyro.fusedHeading.toDouble()))
         Logger.recordOutput("Swerve/TurnSetpointFR", frTurn.setpoint)
         Logger.recordOutput("Swerve/TurnSetpointFL", flTurn.setpoint)
         Logger.recordOutput("Swerve/TurnSetpointBL", blTurn.setpoint)
