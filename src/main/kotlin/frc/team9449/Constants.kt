@@ -29,13 +29,13 @@ object Constants {
         const val ARM_KD = 0.001
         const val ARM_KP = 0.1
         const val ARM_KS = 2.0
-        const val ARM_KV = 0.3
-        const val ARM_KG = 1.5
+        const val ARM_KV = 0.7
+        const val ARM_KG = 4.0
         const val ARM_MOTOR_ID = 10
         const val ARM_GEARING = 1.0 / (14.0 / 64.0 * 16.0 / 64.0 * 12.0 / 56.0)
         const val ARM_MOI = 1.4517
         const val ARM_LENGTH = 0.913
-        const val SUPPLY_LIMIT = 40.0
+        const val SUPPLY_LIMIT = 60.0
         const val STATOR_LIMIT = 80.0
         val ArmNeutralMode = NeutralModeValue.Brake
         val ArmInverted = InvertedValue.CounterClockwise_Positive
@@ -97,8 +97,8 @@ object Constants {
 
     object ManipConstants {
         const val ROLLER_MOTOR_ID = 9
-        const val INTAKE_VOLTS = 6.0
-        const val OUTTAKE_VOLTS = -6.0
+        const val INTAKE_VOLTS = 10.0
+        const val OUTTAKE_VOLTS = -10.0
         const val STOP_VOLTS = 0.0
         const val MOI = 0.0030107452
         const val GEARING = 36.0 / 18.0

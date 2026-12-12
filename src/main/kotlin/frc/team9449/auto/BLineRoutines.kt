@@ -8,7 +8,6 @@ import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import frc.robot.lib.BLine.FollowPath
 import frc.robot.lib.BLine.Path
-import frc.team9449.Constants
 import frc.team9449.subsystem.arm.ArmSubsystem
 import frc.team9449.subsystem.manip.ManipSubsystem
 import frc.team9449.subsystem.swerve.SwerveSubsystem
@@ -53,7 +52,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     private fun leaveBox(mirror: Boolean): Command {
         val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
-            builderReset.build(Path("jayden_leave_box.json"))
+            builderReset.build(Path("jayden_leave_box"))
         )
     }
 
@@ -62,7 +61,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         return Commands.sequence(
             arm.setPosition(armPosition),
             manip.setManipRollerVoltagte(5.0),
-            builderReset.build(Path("caleb_exit_pantry.json"))
+            builderReset.build(Path("caleb_exit_pantry"))
         )
     }
 
@@ -71,7 +70,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         return Commands.sequence(
             arm.setPosition(0.085449),
             manip.setManipRollerVoltagte(5.0),
-            builderReset.build(Path("emily_oven.json"))
+            builderReset.build(Path("emily_oven"))
         )
     }
 
@@ -97,8 +96,8 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         chooser.addOption("[BLUE] Score Oven", scoreOvenAndLeave(false))
         chooser.addOption("[RED] Score Pantry (level 1)", scorePantryAndLeave(true, -0.115))
         chooser.addOption("[BLUE] Score Pantry (level 1)", scorePantryAndLeave(false, -0.115))
-        chooser.addOption("[RED] Score Pantry (level 2)", scorePantryAndLeave(true, 0.260498-0.25))
-        chooser.addOption("[BLUE] Score Pantry (level 2)", scorePantryAndLeave(false, 0.260498-0.25))
+        chooser.addOption("[RED] Score Pantry (level 2)", scorePantryAndLeave(true, 0.260498 - 0.25))
+        chooser.addOption("[BLUE] Score Pantry (level 2)", scorePantryAndLeave(false, 0.260498 - 0.25))
         chooser.addOption("Score Oven And Stay (doesn't move)", scoreOvenAndStay())
         chooser.addOption("Score Pantry And Stay (level 1; doesn't move)", scorePantryAndStay(-0.115))
     }

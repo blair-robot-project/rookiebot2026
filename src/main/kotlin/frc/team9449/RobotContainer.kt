@@ -3,25 +3,23 @@ package frc.team9449
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
-import frc.team449.subsystems.vision.VisionIOLimelight
 import frc.team9449.Constants.Mode
 import frc.team9449.subsystem.arm.ArmIOHardware
 import frc.team9449.subsystem.arm.ArmIOSim
 import frc.team9449.subsystem.arm.ArmSubsystem
 import frc.team9449.subsystem.arm.Manip.ManipIOHardware
 import frc.team9449.subsystem.arm.Manip.ManipIOSim
+import frc.team9449.subsystem.auto.BLineRoutines
 import frc.team9449.subsystem.manip.ManipSubsystem
 import frc.team9449.subsystem.swerve.SwerveIOHardware
 import frc.team9449.subsystem.swerve.SwerveIOSim
 import frc.team9449.subsystem.swerve.SwerveSubsystem
-import frc.team9449.subsystem.vision.VisionIOPhotonSim
-import frc.team9449.subsystem.vision.VisionSubsystem
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
 object RobotContainer {
     val driveController: CommandXboxController = CommandXboxController(0)
     val operatorController: CommandXboxController = CommandXboxController(1)
-    val autonomousCommand: Command =
+    var autonomousCommand: Command =
         PrintCommand("If you see this You didn't run and Auto OR Autos are not fully implemented to control the Robot")
     val drive: SwerveSubsystem =
         when (Constants.CURRENT_MODE) {
@@ -107,5 +105,7 @@ object RobotContainer {
 //            )
 //        }
 
-    val autoChooser = LoggedDashboardChooser<Command>("Auto Choices")
+    val autoRoutines =
+        BLineRoutines(drive, manip, arm) // or a list of all the other subsystems?
+    val autoChooser = LoggedDashboardChooser<Command>("Auto Routines")
 }

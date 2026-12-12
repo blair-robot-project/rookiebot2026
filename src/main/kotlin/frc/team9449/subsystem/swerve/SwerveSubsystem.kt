@@ -161,8 +161,16 @@ class SwerveSubsystem(
         return poseEstimator.estimatedPosition
     }
 
-    var robotRelativeSpeeds: ChassisSpeeds = ChassisSpeeds.fromRobotRelativeSpeeds(0.0,0.0,0.0,
-        Rotation2d.fromDegrees( gyro.fusedHeading.toDouble()));
+    var robotRelativeSpeeds: ChassisSpeeds = ChassisSpeeds.fromRobotRelativeSpeeds(
+        0.0,
+        0.0,
+        0.0,
+        Rotation2d.fromDegrees(gyro.fusedHeading.toDouble())
+    )
+
+    fun gyro(): Command = runOnce {
+        gyro.reset()
+    }
 
     // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.
     fun setSpeeds(
@@ -174,8 +182,12 @@ class SwerveSubsystem(
             val driveForward = forward.asDouble * RobotConstants.MAX_LINEAR_SPEED
             val driveSideways = sideways.asDouble * RobotConstants.MAX_LINEAR_SPEED
             val driveRotation = -rotation.asDouble * RobotConstants.MAX_ROTATIONAL_SPEED
-            robotRelativeSpeeds = ChassisSpeeds.fromRobotRelativeSpeeds(driveForward, driveSideways, driveRotation,
-                Rotation2d.fromDegrees( gyro.fusedHeading.toDouble()))
+            robotRelativeSpeeds = ChassisSpeeds.fromRobotRelativeSpeeds(
+                driveForward,
+                driveSideways,
+                driveRotation,
+                Rotation2d.fromDegrees(gyro.fusedHeading.toDouble())
+            )
 
             // Use the kinematics calculator to convert this to module states.
             val speeds = ChassisSpeeds(

@@ -28,7 +28,7 @@ open class ArmIOHardware() : ArmIO {
         inputs.armVoltage = armMotor.motorVoltage.valueAsDouble
         inputs.armAngle = armMotor.position.valueAsDouble
     }
-    override fun setVoltage(volts: Double){
+    override fun setVoltage(volts: Double) {
         armMotor.setVoltage(volts)
     }
 
