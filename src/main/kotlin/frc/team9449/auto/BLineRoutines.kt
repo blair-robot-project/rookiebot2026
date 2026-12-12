@@ -69,7 +69,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     private fun scoreOvenAndLeave(mirror: Boolean): Command {
         val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
-            arm.setPosition(0.085449),
+            arm.setPosition(Constants.ArmConstants.ARM_OVEN_POSITION),
             manip.setManipRollerVoltagte(5.0),
             builderReset.build(Path("emily_oven.json"))
         )
@@ -84,7 +84,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
 
     private fun scoreOvenAndStay(): Command {
         return Commands.sequence(
-            arm.setPosition(0.085449),
+            arm.setPosition(Constants.ArmConstants.ARM_OVEN_POSITION),
             manip.setManipRollerVoltagte(5.0),
         )
     }
@@ -95,11 +95,11 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         chooser.addOption("[BLUE] Leave Box (no scoring)", leaveBox(false))
         chooser.addOption("[RED] Score Oven", scoreOvenAndLeave(true))
         chooser.addOption("[BLUE] Score Oven", scoreOvenAndLeave(false))
-        chooser.addOption("[RED] Score Pantry (level 1)", scorePantryAndLeave(true, -0.115))
-        chooser.addOption("[BLUE] Score Pantry (level 1)", scorePantryAndLeave(false, -0.115))
-        chooser.addOption("[RED] Score Pantry (level 2)", scorePantryAndLeave(true, 0.260498-0.25))
-        chooser.addOption("[BLUE] Score Pantry (level 2)", scorePantryAndLeave(false, 0.260498-0.25))
+        chooser.addOption("[RED] Score Pantry (level 1)", scorePantryAndLeave(true, Constants.ArmConstants.ARM_LEVEL1_POSITION))
+        chooser.addOption("[BLUE] Score Pantry (level 1)", scorePantryAndLeave(false, Constants.ArmConstants.ARM_LEVEL1_POSITION))
+        chooser.addOption("[RED] Score Pantry (level 2)", scorePantryAndLeave(true, Constants.ArmConstants.ARM_LEVEL2_POSITION))
+        chooser.addOption("[BLUE] Score Pantry (level 2)", scorePantryAndLeave(false, Constants.ArmConstants.ARM_LEVEL2_POSITION))
         chooser.addOption("Score Oven And Stay (doesn't move)", scoreOvenAndStay())
-        chooser.addOption("Score Pantry And Stay (level 1; doesn't move)", scorePantryAndStay(-0.115))
+        chooser.addOption("Score Pantry And Stay (level 1; doesn't move)", scorePantryAndStay(Constants.ArmConstants.ARM_LEVEL1_POSITION))
     }
 }

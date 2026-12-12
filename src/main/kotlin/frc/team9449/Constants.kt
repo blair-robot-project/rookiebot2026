@@ -25,6 +25,12 @@ object Constants {
         REAL, SIM, REPLAY
     }
     object ArmConstants {
+
+        const val ARM_OVEN_POSITION = 0.085449
+        const val ARM_LEVEL1_POSITION = -0.115
+        const val ARM_LEVEL2_POSITION = 0.260498-0.25
+        const val ARM_LEVEL3_POSITION = 0.328369-0.25
+
         const val ARM_KI = 0.0
         const val ARM_KD = 0.001
         const val ARM_KP = 0.1
