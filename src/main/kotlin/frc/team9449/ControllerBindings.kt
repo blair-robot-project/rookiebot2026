@@ -28,15 +28,15 @@ class ControllerBindings() {
 //            }
 //        )
         // RobotContainer.driveController.rightTrigger().onTrue(RobotContainer.manip.setManipRollerVoltagte(5.0)).onFalse(RobotContainer.manip.setManipRollerVoltagte(0.0))
-        RobotContainer.driveController.rightTrigger().whileTrue(RobotContainer.manip.setManipRollerVoltagte(-10.0))
-        RobotContainer.driveController.rightBumper().whileTrue(RobotContainer.manip.setManipRollerVoltagte(10.0))
-        RobotContainer.driveController.povDown().onTrue(RobotContainer.manip.setManipRollerVoltagte(0.0))
+        RobotContainer.driveController.rightTrigger().whileTrue(RobotContainer.manip.setManipRollerVoltagte(Constants.ManipConstants.INTAKE_VOLTS))
+        RobotContainer.driveController.rightBumper().whileTrue(RobotContainer.manip.setManipRollerVoltagte(Constants.ManipConstants.OUTTAKE_VOLTS))
+        RobotContainer.driveController.povDown().onTrue(RobotContainer.manip.setManipRollerVoltagte(Constants.ManipConstants.STOP_VOLTS))
 //        RobotContainer.driveController.a().onTrue(RobotContainer.arm.setPosition(-0.115))
 //        RobotContainer.driveController.b().onTrue(RobotContainer.arm.setPosition(0.260498 - 0.25))
 //        RobotContainer.driveController.y().onTrue(RobotContainer.arm.setPosition(0.328369))
 //        RobotContainer.driveController.x().onTrue(RobotContainer.arm.setPosition(0.085449))
-        RobotContainer.driveController.y().onTrue(RobotContainer.arm.setVolts(2.0)).onFalse(RobotContainer.arm.setVolts(0.2))
-        RobotContainer.driveController.a().onTrue(RobotContainer.arm.setVolts(-2.0)).onFalse(RobotContainer.arm.setVolts(0.2))
+        RobotContainer.driveController.y().onTrue(RobotContainer.arm.setVolts(2.0)).onFalse(RobotContainer.arm.setVolts(0.23))
+        RobotContainer.driveController.a().onTrue(RobotContainer.arm.setVolts(-2.0)).onFalse(RobotContainer.arm.setVolts(0.23))
         RobotContainer.driveController.povUp().onTrue(RobotContainer.drive.gyro())
     }
 }
