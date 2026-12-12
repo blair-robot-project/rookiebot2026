@@ -74,38 +74,38 @@ object RobotContainer {
         }
     )
 
-    val vision: VisionSubsystem =
-        if (Constants.CURRENT_MODE == Constants.Mode.REAL) {
-            VisionSubsystem(
-                drive::poseEstimatorAddVision,
-                VisionIOLimelight(
-                    Constants.VisionConstants.CAMERA_ONE_NAME,
-                    { drive.estimatedPose() },
-                    { drive.getAngularVelocity() },
-                    Constants.VisionConstants.ROBOT_TO_CAMERA_ONE
-                ),
-                VisionIOLimelight(
-                    Constants.VisionConstants.CAMERA_TWO_NAME,
-                    { drive.estimatedPose() },
-                    { drive.getAngularVelocity() },
-                    Constants.VisionConstants.ROBOT_TO_CAMERA_TWO
-                )
-            )
-        } else {
-            VisionSubsystem(
-                drive::poseEstimatorAddVision,
-                VisionIOPhotonSim(
-                    Constants.VisionConstants.CAMERA_ONE_NAME,
-                    Constants.VisionConstants.ROBOT_TO_CAMERA_ONE,
-                    { drive.estimatedPose() }
-                ),
-                VisionIOPhotonSim(
-                    Constants.VisionConstants.CAMERA_ONE_NAME,
-                    Constants.VisionConstants.ROBOT_TO_CAMERA_TWO,
-                    { drive.estimatedPose() }
-                )
-            )
-        }
+//    val vision: VisionSubsystem =
+//        if (Constants.CURRENT_MODE == Constants.Mode.REAL) {
+//            VisionSubsystem(
+//                drive::poseEstimatorAddVision,
+//                VisionIOLimelight(
+//                    Constants.VisionConstants.CAMERA_ONE_NAME,
+//                    { drive.estimatedPose() },
+//                    { drive.getAngularVelocity() },
+//                    Constants.VisionConstants.ROBOT_TO_CAMERA_ONE
+//                ),
+//                VisionIOLimelight(
+//                    Constants.VisionConstants.CAMERA_TWO_NAME,
+//                    { drive.estimatedPose() },
+//                    { drive.getAngularVelocity() },
+//                    Constants.VisionConstants.ROBOT_TO_CAMERA_TWO
+//                )
+//            )
+//        } else {
+//            VisionSubsystem(
+//                drive::poseEstimatorAddVision,
+//                VisionIOPhotonSim(
+//                    Constants.VisionConstants.CAMERA_ONE_NAME,
+//                    Constants.VisionConstants.ROBOT_TO_CAMERA_ONE,
+//                    { drive.estimatedPose() }
+//                ),
+//                VisionIOPhotonSim(
+//                    Constants.VisionConstants.CAMERA_ONE_NAME,
+//                    Constants.VisionConstants.ROBOT_TO_CAMERA_TWO,
+//                    { drive.estimatedPose() }
+//                )
+//            )
+//        }
 
     val autoChooser = LoggedDashboardChooser<Command>("Auto Choices")
 }

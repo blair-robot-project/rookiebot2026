@@ -14,6 +14,10 @@ class ArmSubsystem(private val io: ArmIO) : SubsystemBase() {
         Logger.processInputs("Arm/Arm Inputs", inputs)
         Logger.recordOutput("Arm/targetPosition", targetPosition)
     }
+    fun setVolts(volts: Double): Command =
+        runOnce{
+        io.setVoltage(volts)
+    }
     fun setPosition(target: Double): Command =
         runOnce {
             targetPosition = target

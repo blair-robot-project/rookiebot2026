@@ -26,11 +26,11 @@ object Constants {
     }
     object ArmConstants {
         const val ARM_KI = 0.0
-        const val ARM_KD = 0.055
+        const val ARM_KD = 0.001
         const val ARM_KP = 0.1
-        const val ARM_KS = 0.0
-        const val ARM_KV = 0.12
-        const val ARM_KG = 1.0
+        const val ARM_KS = 2.0
+        const val ARM_KV = 0.3
+        const val ARM_KG = 1.5
         const val ARM_MOTOR_ID = 10
         const val ARM_GEARING = 1.0 / (14.0 / 64.0 * 16.0 / 64.0 * 12.0 / 56.0)
         const val ARM_MOI = 1.4517

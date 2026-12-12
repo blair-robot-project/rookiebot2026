@@ -2,6 +2,7 @@ package frc.team9449
 
 import edu.wpi.first.wpilibj.DriverStation
 import frc.team9449.subsystem.swerve.AutoAlign
+import kotlin.random.Random
 
 class ControllerBindings() {
     val driver = RobotContainer.driveController
@@ -18,21 +19,27 @@ class ControllerBindings() {
         )
         RobotContainer.driveController.leftTrigger().onTrue(
             if (DriverStation.getAlliance().orElse(DriverStation.Alliance.Red) == DriverStation.Alliance.Blue) {
-                AutoAlign(RobotContainer.drive, Constants.AutoAlignConstants.blueDepotDrive)
+                AutoAlign(RobotContainer.drive, Constants.AutoAlignConstants.blueDepotDrive).andThen(RobotContainer.arm.setPosition(0.110352))
             } else {
-                AutoAlign(RobotContainer.drive, Constants.AutoAlignConstants.redDepotDrive)
+                AutoAlign(RobotContainer.drive, Constants.AutoAlignConstants.redDepotDrive).andThen(RobotContainer.arm.setPosition(0.110352))
             }
         )
         RobotContainer.driveController.x().onTrue(
             if (DriverStation.getAlliance().orElse(DriverStation.Alliance.Red) == DriverStation.Alliance.Blue) {
-                AutoAlign(RobotContainer.drive, Constants.AutoAlignConstants.blueOven)
+                AutoAlign(RobotContainer.drive, Constants.AutoAlignConstants.blueOven).andThen(RobotContainer.arm.setPosition(0.110352))
             } else {
-                AutoAlign(RobotContainer.drive, Constants.AutoAlignConstants.redOven)
+                AutoAlign(RobotContainer.drive, Constants.AutoAlignConstants.redOven).andThen(RobotContainer.arm.setPosition(0.110352))
             }
         )
         // RobotContainer.driveController.rightTrigger().onTrue(RobotContainer.manip.setManipRollerVoltagte(5.0)).onFalse(RobotContainer.manip.setManipRollerVoltagte(0.0))
         RobotContainer.driveController.rightTrigger().whileTrue(RobotContainer.manip.setManipRollerVoltagte(-5.0))
         RobotContainer.driveController.rightBumper().whileTrue(RobotContainer.manip.setManipRollerVoltagte(5.0))
-        RobotContainer.driveController.y().onTrue(RobotContainer.manip.setManipRollerVoltagte(0.0))
+        RobotContainer.driveController.povDown().onTrue(RobotContainer.manip.setManipRollerVoltagte(0.0))
+        RobotContainer.driveController.a().onTrue(RobotContainer.arm.setPosition(-0.115))
+        RobotContainer.driveController.b().onTrue(RobotContainer.arm.setPosition(0.260498))
+        RobotContainer.driveController.y().onTrue(RobotContainer.arm.setPosition(0.328369))
+        RobotContainer.driveController.x().onTrue(RobotContainer.arm.setPosition(0.085449))
+        RobotContainer.driveController.y().onTrue(RobotContainer.arm.setVolts(1.0)).onFalse(RobotContainer.arm.setVolts(0.0))
+        RobotContainer.driveController.a().onTrue(RobotContainer.arm.setVolts(-1.0)).onFalse(RobotContainer.arm.setVolts(0.0))
     }
 }

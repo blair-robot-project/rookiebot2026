@@ -18,15 +18,18 @@ open class ArmIOHardware() : ArmIO {
     val armMotor = TalonFX(ARM_MOTOR_ID)
     init {
         armMotor.configurator.apply(config)
-        armMotor.setPosition(0.0)
+        armMotor.setPosition(-0.25)
     }
-    val armPositonRequests = PositionVoltage(0.0)
+    val armPositonRequests = PositionVoltage(-0.25)
     override fun updateInputs(inputs: ArmIO.ArmIOInputs) {
         inputs.armSuppluLimit = armMotor.supplyCurrent.valueAsDouble
         inputs.armStatorLimit = armMotor.statorCurrent.valueAsDouble
         inputs.armVelocity = armMotor.velocity.valueAsDouble
         inputs.armVoltage = armMotor.motorVoltage.valueAsDouble
         inputs.armAngle = armMotor.position.valueAsDouble
+    }
+    override fun setVoltage(volts: Double){
+        armMotor.setVoltage(volts)
     }
 
     override fun setArmPosition(armPosition: Double) {

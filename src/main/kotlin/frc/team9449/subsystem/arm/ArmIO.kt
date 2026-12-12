@@ -18,4 +18,5 @@ interface ArmIO {
     }
     fun updateInputs(inputs: ArmIOInputs)
     fun setArmPosition(armPosition: Double)
+    fun setVoltage(volts: Double)
 }
