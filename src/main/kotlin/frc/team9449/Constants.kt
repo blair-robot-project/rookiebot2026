@@ -16,7 +16,10 @@ object Constants {
 
     object AutoConstants
 
-    object FieldConstants
+    object FieldConstants {
+        val FEILD_SIZE_X: Double = 8.2296
+        val FEILD_SIZE_Y: Double = 16.4592
+    }
 
     enum class Mode {
         REAL, SIM, REPLAY
@@ -101,17 +104,17 @@ object Constants {
         const val GEARING = 36.0 / 18.0
     }
 
-    object VisionConstants{
+    object VisionConstants {
         const val LINEAR_STD_DEV_BASELINE = 0.02
         const val ANGULAR_STD_DEV_BASELINE = 0.06
         const val LINEAR_MT2_STD_DEV_FACTOR = 0.5
         const val ANGULAR_MT2_STD_DEV_FACTOR = Double.POSITIVE_INFINITY
-        const val NUM_CAMERAS = 2; //idrk
-        const val CAMERA_ONE_NAME = "limelight1";
-        const val CAMERA_TWO_NAME = "limelight2";
+        const val NUM_CAMERAS = 2; // idrk
+        const val CAMERA_ONE_NAME = "limelight1"
+        const val CAMERA_TWO_NAME = "limelight2"
         val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d.kZero
         val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d.kZero
-        val CAMERA_STD_DEV_FACTORS: DoubleArray = DoubleArray(NUM_CAMERAS){ 1.0 }
+        val CAMERA_STD_DEV_FACTORS: DoubleArray = DoubleArray(NUM_CAMERAS) { 1.0 }
         val BUNNYBOTS_FIELD_LAYOUT: AprilTagFieldLayout =
             AprilTagFieldLayout(
                 Filesystem.getDeployDirectory().absolutePath + "/Bunnybots_2026.json",

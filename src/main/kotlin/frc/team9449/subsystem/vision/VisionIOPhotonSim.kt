@@ -1,12 +1,10 @@
-package frc.team9449.subsystems.vision
+package frc.team9449.subsystem.vision
 
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.geometry.Rotation2d
 import frc.team449.subsystems.vision.VisionIO
-import frc.team9449.Constants
-import frc.team9449.VisionConstants
-import org.photonvision.PhotonCamera
+import frc.team9449.Constants.VisionConstants
 import org.photonvision.simulation.PhotonCameraSim
 import org.photonvision.simulation.SimCameraProperties
 import org.photonvision.simulation.VisionSystemSim

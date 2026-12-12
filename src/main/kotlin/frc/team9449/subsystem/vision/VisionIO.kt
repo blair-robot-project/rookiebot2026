@@ -37,7 +37,7 @@ data class TargetObservations(
             }
 
             override fun getSize(): Int {
-                return 2* Rotation2d.struct.size
+                return 2 * Rotation2d.struct.size
             }
 
             override fun getSchema(): kotlin.String {
