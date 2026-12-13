@@ -35,7 +35,7 @@ class SwerveSubsystem(
     private val inputsFR: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
     private val inputsBL: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
     private val inputsBR: SwerveIOInputsAutoLogged = SwerveIOInputsAutoLogged()
-    private val gyro = AHRS(AHRS.NavXComType.kMXP_UART, AHRS.NavXUpdateRate.k50Hz)
+    private val gyro = AHRS(AHRS.NavXComType.kMXP_SPI, AHRS.NavXUpdateRate.k50Hz)
 
     // see location of each wheel from Center of the car.
     val flLocation = Translation2d(RobotConstants.ROBOT_LENGTH / 2, RobotConstants.ROBOT_WIDTH / 2)
@@ -58,7 +58,7 @@ class SwerveSubsystem(
 
     private val poseEstimator = SwerveDrivePoseEstimator(
         kinematics,
-        Rotation2d.fromDegrees(gyro.fusedHeading.toDouble()),
+        Rotation2d.fromDegrees(gyro.yaw.toDouble()),
         arrayOf(swerveModulePositionFl, swerveModulePositionFr, swerveModulePositionBl, swerveModulePositionBr),
         SwerveDriveConstants.INITIAL_POSE
     )
@@ -119,7 +119,10 @@ class SwerveSubsystem(
         Logger.processInputs("Swerve/SwerveFR", inputsFR)
         Logger.processInputs("Swerve/SwerveBL", inputsBL)
         Logger.processInputs("Swerve/SwerveBR", inputsBR)
-        Logger.recordOutput("Swerve/GyroRotation", Rotation2d.fromDegrees(gyro.fusedHeading.toDouble()))
+        Logger.recordOutput("Swerve/GyroRotation", Rotation2d.fromDegrees(gyro.yaw.toDouble()))
+        Logger.recordOutput("Swerve/GyroDeg",gyro.yaw)
+        Logger.recordOutput("Swerve/GyroConnected", gyro.isConnected)
+        Logger.recordOutput("Swerve/GyroCalibrating", gyro.isCalibrating)
         Logger.recordOutput("Swerve/TurnSetpointFR", frTurn.setpoint)
         Logger.recordOutput("Swerve/TurnSetpointFL", flTurn.setpoint)
         Logger.recordOutput("Swerve/TurnSetpointBL", blTurn.setpoint)
@@ -156,20 +159,28 @@ class SwerveSubsystem(
 
         poseEstimator.update(gyro.rotation2d, arrayOf(swerveModulePositionFlUpdate, swerveModulePositionFrUpdate, swerveModulePositionBlUpdate, swerveModulePositionBrUpdate))
         Logger.recordOutput("Swerve/Estimated Pose", poseEstimator.estimatedPosition)
+        Logger.recordOutput("Swerve/pose", fieldRelitiveSpeeds)
     }
     fun estimatedPose(): Pose2d {
         return poseEstimator.estimatedPosition
     }
 
-    var robotRelativeSpeeds: ChassisSpeeds = ChassisSpeeds.fromRobotRelativeSpeeds(
+    var fieldRelitiveSpeeds: ChassisSpeeds = ChassisSpeeds.fromRobotRelativeSpeeds(
         0.0,
         0.0,
         0.0,
-        Rotation2d.fromDegrees(gyro.fusedHeading.toDouble())
+        Rotation2d.fromDegrees(gyro.yaw.toDouble())
     )
 
+    var robotRelativeSpeeds: ChassisSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(        0.0,
+    0.0,
+    0.0,
+    Rotation2d.fromDegrees(gyro.yaw.toDouble())
+    )
+
+
     fun gyro(): Command = runOnce {
-        gyro.reset()
+        gyro.zeroYaw()
     }
 
     // Make a command to set the speeds of the modules with parameters for the forward speed, sideways speed, and rotation speed, all as DoubleSuppliers.
@@ -182,20 +193,22 @@ class SwerveSubsystem(
             val driveForward = forward.asDouble * RobotConstants.MAX_LINEAR_SPEED
             val driveSideways = sideways.asDouble * RobotConstants.MAX_LINEAR_SPEED
             val driveRotation = -rotation.asDouble * RobotConstants.MAX_ROTATIONAL_SPEED
-            robotRelativeSpeeds = ChassisSpeeds.fromRobotRelativeSpeeds(
+            fieldRelitiveSpeeds = ChassisSpeeds.fromRobotRelativeSpeeds(
                 driveForward,
                 driveSideways,
                 driveRotation,
-                Rotation2d.fromDegrees(gyro.fusedHeading.toDouble())
+                Rotation2d.fromDegrees(gyro.yaw.toDouble())
             )
+            robotRelativeSpeeds = ChassisSpeeds.fromFieldRelativeSpeeds(fieldRelitiveSpeeds, Rotation2d.fromDegrees(gyro.yaw.toDouble()))
+
 
             // Use the kinematics calculator to convert this to module states.
-            val speeds = ChassisSpeeds(
-                driveForward,
-                driveSideways,
-                driveRotation
-            )
-
+//            val speeds = ChassisSpeeds(
+//                driveForward,
+//                driveSideways,
+//                driveRotation
+//            )
+            val speeds = fieldRelitiveSpeeds
             val moduleStates = kinematics.toSwerveModuleStates(speeds)
 
             val flOptimized = SwerveModuleState.optimize(moduleStates[0], (inputsFL.angleTurn))

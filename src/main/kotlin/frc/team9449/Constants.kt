@@ -26,17 +26,18 @@ object Constants {
     }
     object ArmConstants {
 
-        const val ARM_OVEN_POSITION = 0.085449
+        const val ARM_OVEN_POSITION = 0.085449 - 0.25
         const val ARM_LEVEL1_POSITION = -0.115
         const val ARM_LEVEL2_POSITION = 0.260498 - 0.25
         const val ARM_LEVEL3_POSITION = 0.328369 - 0.25
+        const val ARM_STOP_VOLT = 0.3
 
         const val ARM_KI = 0.0
         const val ARM_KD = 0.001
-        const val ARM_KP = 0.1
+        const val ARM_KP = 0.05
         const val ARM_KS = 2.0
-        const val ARM_KV = 0.7
-        const val ARM_KG = 4.0
+        const val ARM_KV = 1.5
+        const val ARM_KG = 10.0
         const val ARM_MOTOR_ID = 10
         const val ARM_GEARING = 1.0 / (14.0 / 64.0 * 16.0 / 64.0 * 12.0 / 56.0)
         const val ARM_MOI = 1.4517
@@ -97,14 +98,14 @@ object Constants {
         const val ROBOT_WIDTH = 0.7493
         const val ROBOT_LENGTH = 0.7493
         const val WHEEL_DIAMETER_METERS = 0.10033
-        const val MAX_LINEAR_SPEED = 20.0 // if breaks its dannys fault
-        const val MAX_ROTATIONAL_SPEED = 12.0
+        const val MAX_LINEAR_SPEED = 24.0 // if breaks its dannys fault
+        const val MAX_ROTATIONAL_SPEED = 16.0
     }
 
     object ManipConstants {
         const val ROLLER_MOTOR_ID = 9
-        const val INTAKE_VOLTS = -8.0
-        const val OUTTAKE_VOLTS = 8.0
+        const val INTAKE_VOLTS = -12.0
+        const val OUTTAKE_VOLTS = 10.0
         const val STOP_VOLTS = 0.0
         const val MOI = 0.0030107452
         const val GEARING = (36.0 / 18.0) * 5

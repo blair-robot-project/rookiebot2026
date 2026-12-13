@@ -8,6 +8,7 @@ import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.Commands
 import frc.robot.lib.BLine.FollowPath
 import frc.robot.lib.BLine.Path
+import frc.team9449.Constants
 import frc.team9449.subsystem.arm.ArmSubsystem
 import frc.team9449.subsystem.manip.ManipSubsystem
 import frc.team9449.subsystem.swerve.SwerveSubsystem
@@ -22,7 +23,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     private val builder = FollowPath.Builder(
         drive,
         { drive.estimatedPose() },
-        drive::robotRelativeSpeeds,
+        drive::fieldRelitiveSpeeds, // ik it's wrong but we not using it anyway
         { speeds: ChassisSpeeds ->
             drive.setSpeeds(
                 { speeds.vxMetersPerSecond },
@@ -60,7 +61,7 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
             arm.setPosition(armPosition),
-            manip.setManipRollerVoltagte(5.0),
+            manip.setManipRollerVoltagte(Constants.ManipConstants.OUTTAKE_VOLTS),
             builderReset.build(Path("caleb_exit_pantry"))
         )
     }
@@ -68,8 +69,8 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     private fun scoreOvenAndLeave(mirror: Boolean): Command {
         val builderReset = builder.withPoseReset { drive.resetPose(Pose2d()) }.withShouldMirror { mirror }
         return Commands.sequence(
-            arm.setPosition(0.085449),
-            manip.setManipRollerVoltagte(5.0),
+            arm.setPosition(Constants.ArmConstants.ARM_OVEN_POSITION),
+            manip.setManipRollerVoltagte(Constants.ManipConstants.OUTTAKE_VOLTS),
             builderReset.build(Path("emily_oven"))
         )
     }
@@ -77,14 +78,14 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
     private fun scorePantryAndStay(armPosition: Double): Command {
         return Commands.sequence(
             arm.setPosition(armPosition),
-            manip.setManipRollerVoltagte(5.0),
+            manip.setManipRollerVoltagte(Constants.ManipConstants.OUTTAKE_VOLTS),
         )
     }
 
     private fun scoreOvenAndStay(): Command {
         return Commands.sequence(
-            arm.setPosition(0.085449),
-            manip.setManipRollerVoltagte(5.0),
+            arm.setPosition(Constants.ArmConstants.ARM_OVEN_POSITION),
+            manip.setManipRollerVoltagte(Constants.ManipConstants.OUTTAKE_VOLTS),
         )
     }
 
@@ -94,11 +95,11 @@ class BLineRoutines(private val drive: SwerveSubsystem, private val manip: Manip
         chooser.addOption("[BLUE] Leave Box (no scoring)", leaveBox(false))
         chooser.addOption("[RED] Score Oven", scoreOvenAndLeave(true))
         chooser.addOption("[BLUE] Score Oven", scoreOvenAndLeave(false))
-        chooser.addOption("[RED] Score Pantry (level 1)", scorePantryAndLeave(true, -0.115))
-        chooser.addOption("[BLUE] Score Pantry (level 1)", scorePantryAndLeave(false, -0.115))
-        chooser.addOption("[RED] Score Pantry (level 2)", scorePantryAndLeave(true, 0.260498 - 0.25))
-        chooser.addOption("[BLUE] Score Pantry (level 2)", scorePantryAndLeave(false, 0.260498 - 0.25))
+        chooser.addOption("[RED] Score Pantry (level 1)", scorePantryAndLeave(true, Constants.ArmConstants.ARM_LEVEL1_POSITION))
+        chooser.addOption("[BLUE] Score Pantry (level 1)", scorePantryAndLeave(false, Constants.ArmConstants.ARM_LEVEL1_POSITION))
+        chooser.addOption("[RED] Score Pantry (level 2)", scorePantryAndLeave(true, Constants.ArmConstants.ARM_LEVEL2_POSITION))
+        chooser.addOption("[BLUE] Score Pantry (level 2)", scorePantryAndLeave(false, Constants.ArmConstants.ARM_LEVEL2_POSITION))
         chooser.addOption("Score Oven And Stay (doesn't move)", scoreOvenAndStay())
-        chooser.addOption("Score Pantry And Stay (level 1; doesn't move)", scorePantryAndStay(-0.115))
+        chooser.addOption("Score Pantry And Stay (level 1; doesn't move)", scorePantryAndStay(Constants.ArmConstants.ARM_LEVEL1_POSITION))
     }
 }
