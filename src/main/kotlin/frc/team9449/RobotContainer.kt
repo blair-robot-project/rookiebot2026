@@ -3,6 +3,7 @@ package frc.team9449
 import edu.wpi.first.wpilibj2.command.Command
 import edu.wpi.first.wpilibj2.command.PrintCommand
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController
+import frc.team449.subsystems.vision.VisionIOLimelight
 import frc.team9449.Constants.Mode
 import frc.team9449.subsystem.arm.ArmIOHardware
 import frc.team9449.subsystem.arm.ArmIOSim
@@ -14,6 +15,8 @@ import frc.team9449.subsystem.manip.ManipSubsystem
 import frc.team9449.subsystem.swerve.SwerveIOHardware
 import frc.team9449.subsystem.swerve.SwerveIOSim
 import frc.team9449.subsystem.swerve.SwerveSubsystem
+import frc.team9449.subsystem.vision.VisionIOPhotonSim
+import frc.team9449.subsystem.vision.VisionSubsystem
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser
 
 object RobotContainer {
@@ -72,38 +75,38 @@ object RobotContainer {
         }
     )
 
-//    val vision: VisionSubsystem =
-//        if (Constants.CURRENT_MODE == Constants.Mode.REAL) {
-//            VisionSubsystem(
-//                drive::poseEstimatorAddVision,
-//                VisionIOLimelight(
-//                    Constants.VisionConstants.CAMERA_ONE_NAME,
-//                    { drive.estimatedPose() },
-//                    { drive.getAngularVelocity() },
-//                    Constants.VisionConstants.ROBOT_TO_CAMERA_ONE
-//                ),
-//                VisionIOLimelight(
-//                    Constants.VisionConstants.CAMERA_TWO_NAME,
-//                    { drive.estimatedPose() },
-//                    { drive.getAngularVelocity() },
-//                    Constants.VisionConstants.ROBOT_TO_CAMERA_TWO
-//                )
-//            )
-//        } else {
-//            VisionSubsystem(
-//                drive::poseEstimatorAddVision,
-//                VisionIOPhotonSim(
-//                    Constants.VisionConstants.CAMERA_ONE_NAME,
-//                    Constants.VisionConstants.ROBOT_TO_CAMERA_ONE,
-//                    { drive.estimatedPose() }
-//                ),
-//                VisionIOPhotonSim(
-//                    Constants.VisionConstants.CAMERA_ONE_NAME,
-//                    Constants.VisionConstants.ROBOT_TO_CAMERA_TWO,
-//                    { drive.estimatedPose() }
-//                )
-//            )
-//        }
+    val vision: VisionSubsystem =
+        if (Constants.CURRENT_MODE == Constants.Mode.REAL) {
+            VisionSubsystem(
+                drive::poseEstimatorAddVision,
+                VisionIOLimelight(
+                    Constants.VisionConstants.CAMERA_ONE_NAME,
+                    { drive.estimatedPose() },
+                    { drive.getAngularVelocity() },
+                    Constants.VisionConstants.ROBOT_TO_CAMERA_ONE
+                ),
+                VisionIOLimelight(
+                    Constants.VisionConstants.CAMERA_TWO_NAME,
+                    { drive.estimatedPose() },
+                    { drive.getAngularVelocity() },
+                    Constants.VisionConstants.ROBOT_TO_CAMERA_TWO
+                )
+            )
+        } else {
+            VisionSubsystem(
+                drive::poseEstimatorAddVision,
+                VisionIOPhotonSim(
+                    Constants.VisionConstants.CAMERA_ONE_NAME,
+                    Constants.VisionConstants.ROBOT_TO_CAMERA_ONE,
+                    { drive.estimatedPose() }
+                ),
+                VisionIOPhotonSim(
+                    Constants.VisionConstants.CAMERA_ONE_NAME,
+                    Constants.VisionConstants.ROBOT_TO_CAMERA_TWO,
+                    { drive.estimatedPose() }
+                )
+            )
+        }
 
     val autoRoutines =
         BLineRoutines(drive, manip, arm) // or a list of all the other subsystems?

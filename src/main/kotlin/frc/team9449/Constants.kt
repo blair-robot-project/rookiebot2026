@@ -34,7 +34,7 @@ object Constants {
 
         const val ARM_KI = 0.0
         const val ARM_KD = 0.001
-        const val ARM_KP = 0.05
+        const val ARM_KP = 13.0
         const val ARM_KS = 2.0
         const val ARM_KV = 1.5
         const val ARM_KG = 10.0

@@ -53,10 +53,10 @@ open class ArmIOHardware() : ArmIO {
                     kI = Constants.ArmConstants.ARM_KI
                     kP = Constants.ArmConstants.ARM_KP
                     kD = Constants.ArmConstants.ARM_KD
-                    kS = Constants.ArmConstants.ARM_KS
-                    kV = Constants.ArmConstants.ARM_KV
-                    kG = Constants.ArmConstants.ARM_KG
-                    GravityType = GravityTypeValue.Arm_Cosine
+//                    kS = Constants.ArmConstants.ARM_KS
+//                    kV = Constants.ArmConstants.ARM_KV
+//                    kG = Constants.ArmConstants.ARM_KG
+//                    GravityType = GravityTypeValue.Arm_Cosine
                 }
         }
     }
