@@ -6,6 +6,7 @@ import edu.wpi.first.apriltag.AprilTagFieldLayout
 import edu.wpi.first.math.geometry.Pose2d
 import edu.wpi.first.math.geometry.Pose3d
 import edu.wpi.first.math.geometry.Rotation2d
+import edu.wpi.first.math.geometry.Rotation3d
 import edu.wpi.first.math.geometry.Translation2d
 import edu.wpi.first.math.util.Units
 import edu.wpi.first.wpilibj.Filesystem
@@ -119,8 +120,10 @@ object Constants {
         const val NUM_CAMERAS = 2; // idrk
         const val CAMERA_ONE_NAME = "limelight1"
         const val CAMERA_TWO_NAME = "limelight2"
-        val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d.kZero
-        val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d.kZero
+        val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d(-0.0550558208, -0.2099818, 0.415488374, Rotation3d(0.0,0.0,-0.436332))
+        val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d(-0.2447149792, -0.2093661548, 0.4161028, Rotation3d(0.0, 0.0, 0.436332))
+        // 0.0550558208 back, 0.415488374 up, 0.2099818 left, 25 deg
+        // 0.2447149792 back, 0.4161028 up, 0.2093661548 left, 25 deg
         val CAMERA_STD_DEV_FACTORS: DoubleArray = DoubleArray(NUM_CAMERAS) { 1.0 }
         val BUNNYBOTS_FIELD_LAYOUT: AprilTagFieldLayout =
             AprilTagFieldLayout(
