@@ -118,8 +118,8 @@ object Constants {
         const val LINEAR_MT2_STD_DEV_FACTOR = 0.5
         const val ANGULAR_MT2_STD_DEV_FACTOR = Double.POSITIVE_INFINITY
         const val NUM_CAMERAS = 2; // idrk
-        const val CAMERA_ONE_NAME = "limelight1"
-        const val CAMERA_TWO_NAME = "limelight2"
+        const val CAMERA_ONE_NAME = "limelight_front"
+        const val CAMERA_TWO_NAME = "limelight_back"
         val ROBOT_TO_CAMERA_ONE: Pose3d = Pose3d(-0.0550558208, -0.2099818, 0.415488374, Rotation3d(0.0,0.0,-0.436332))
         val ROBOT_TO_CAMERA_TWO: Pose3d = Pose3d(-0.2447149792, -0.2093661548, 0.4161028, Rotation3d(0.0, 0.0, 0.436332))
         // 0.0550558208 back, 0.415488374 up, 0.2099818 left, 25 deg
