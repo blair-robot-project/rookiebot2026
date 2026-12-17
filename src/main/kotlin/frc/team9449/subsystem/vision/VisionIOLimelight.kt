@@ -72,22 +72,24 @@ class VisionIOLimelight(
 
         if (visionEstimate.isPresent) {
             val results = visionEstimate.get()
-            if (results.targets_Fiducials != null) {
-                val X_ROT = Rotation2d.fromDegrees(results.targets_Fiducials[0].tx)
-                val Y_ROT = Rotation2d.fromDegrees(results.targets_Fiducials[0].ty)
+            if (results.targets_Fiducials.isNotEmpty()) {
+                inputs.latestTargetObservations = TargetObservations(
+                    Rotation2d.fromDegrees(results.targets_Fiducials[0].tx),
+                    Rotation2d.fromDegrees(results.targets_Fiducials[0].ty)
+                )
 
-                inputs.latestTargetObservations = TargetObservations(X_ROT, Y_ROT)
-                val ListofIDs = mutableSetOf<Int>()
-                for (target in results.targets_Fiducials) {
-                    ListofIDs.add(target.fiducialID.toInt())
-                }
-                inputs.tagIds = ListofIDs.toIntArray()
             } else {
-                inputs.latestTargetObservations = TargetObservations(Rotation2d.kZero, Rotation2d.kZero)
-                inputs.tagIds = IntArray(0)
+                inputs.latestTargetObservations = TargetObservations(Rotation2d(), Rotation2d())
             }
+
+            val listOfIDs = mutableSetOf<Int>()
+            for (target in results.targets_Fiducials) {
+                listOfIDs.add(target.fiducialID.toInt())
+            }
+            inputs.tagIds = listOfIDs.toIntArray()
         } else {
-            inputs.latestTargetObservations = TargetObservations(Rotation2d.kZero, Rotation2d.kZero)
+            inputs.latestTargetObservations = TargetObservations(Rotation2d(), Rotation2d())
+            inputs.tagIds = IntArray(0)
         }
     }
 }
