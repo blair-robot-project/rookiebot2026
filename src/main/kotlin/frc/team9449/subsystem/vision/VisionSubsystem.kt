@@ -32,17 +32,19 @@ class VisionSubsystem(
         }
 
     override fun periodic() {
-        val acceptedRobotPoses = mutableListOf<Pose3d>() // me into Harvord frfr
-        val rejectedRobotPoses = mutableListOf<Pose3d>() // Bro got his ugly ahh rejected
-        for (dontWeAllJustLoveLeanderNoHomo in cameras.indices) {
-            val acceptedRobotPosesPart2 = mutableListOf<Pose3d>()
-            val rejectedRobotPosesTheSequel = mutableListOf<Pose3d>() // bro is NOT pulling
+        val allacceptedRobotPoses = mutableListOf<Pose3d>() // me into Harvord frfr
+        val allrejectedRobotPoses = mutableListOf<Pose3d>() // Bro got his ugly ahh rejected
+        for (camera in cameras.indices) {
+            val acceptedRobotPoses2 = mutableListOf<Pose3d>()
+            val rejectedRobotPoses = mutableListOf<Pose3d>()
+            // bro is NOT pulling
             val angularStdDevs = mutableListOf<Double>()
             val linearStdDevs = mutableListOf<Double>()
-            cameras[dontWeAllJustLoveLeanderNoHomo].updateInputs(inputs[dontWeAllJustLoveLeanderNoHomo])
-            Logger.processInputs("Vision/Camera$dontWeAllJustLoveLeanderNoHomo", inputs[dontWeAllJustLoveLeanderNoHomo])
-            alerts[dontWeAllJustLoveLeanderNoHomo].set(inputs[dontWeAllJustLoveLeanderNoHomo].connected)
-            for (observation in inputs[dontWeAllJustLoveLeanderNoHomo].poseObservations) {
+
+            cameras[camera].updateInputs(inputs[camera])
+            Logger.processInputs("Vision/Camera$camera", inputs[camera])
+            alerts[camera].set(inputs[camera].connected)
+            for (observation in inputs[camera].poseObservations) {
                 if (
                     observation.tagCount >= 1 &&
                     observation.ambiguity < 0.15 &&
@@ -50,7 +52,7 @@ class VisionSubsystem(
                     range(observation.pose.y, 0.0, FEILD_SIZE_Y) &&
                     observation.pose.z < 0.5
                 ) {
-                    acceptedRobotPosesPart2.add(observation.pose)
+                    acceptedRobotPoses2.add(observation.pose)
                     val stdDevFactor = (observation.avgTagDist * observation.avgTagDist) / observation.tagCount
                     var linearStdDev = VisionConstants.LINEAR_STD_DEV_BASELINE * stdDevFactor
                     var angularStdDev = VisionConstants.ANGULAR_STD_DEV_BASELINE * stdDevFactor
@@ -58,27 +60,27 @@ class VisionSubsystem(
                         linearStdDev *= VisionConstants.LINEAR_MT2_STD_DEV_FACTOR
                         angularStdDev *= VisionConstants.ANGULAR_MT2_STD_DEV_FACTOR
                     }
-                    linearStdDev *= VisionConstants.CAMERA_STD_DEV_FACTORS[dontWeAllJustLoveLeanderNoHomo]
-                    angularStdDev *= VisionConstants.CAMERA_STD_DEV_FACTORS[dontWeAllJustLoveLeanderNoHomo]
+                    linearStdDev *= VisionConstants.CAMERA_STD_DEV_FACTORS[camera]
+                    angularStdDev *= VisionConstants.CAMERA_STD_DEV_FACTORS[camera]
                     visionMeasurementConsumer(observation.pose.toPose2d(), Utils.fpgaToCurrentTime(observation.timestamp), VecBuilder.fill(linearStdDev, linearStdDev, angularStdDev))
                     linearStdDevs.add(linearStdDev)
                     angularStdDevs.add(angularStdDev)
                 } else {
-                    rejectedRobotPosesTheSequel.add(observation.pose)
+                    rejectedRobotPoses.add(observation.pose)
                 }
             }
-            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/linearStdDevs", linearStdDevs.toDoubleArray())
-            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/angularStdDevs", angularStdDevs.toDoubleArray())
-            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/acceptedPoses", *acceptedRobotPosesPart2.toTypedArray())
-            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/rejectedPoses", *rejectedRobotPosesTheSequel.toTypedArray())
-            Logger.recordOutput("Vision/Camera$dontWeAllJustLoveLeanderNoHomo/Yaw", inputs[dontWeAllJustLoveLeanderNoHomo].latestTargetObservations.x_rot)
+            Logger.recordOutput("Vision/Camera$camera/linearStdDevs", linearStdDevs.toDoubleArray())
+            Logger.recordOutput("Vision/Camera$camera/angularStdDevs", angularStdDevs.toDoubleArray())
+            Logger.recordOutput("Vision/Camera$camera/acceptedPoses", *acceptedRobotPoses2.toTypedArray())
+            Logger.recordOutput("Vision/Camera$camera/rejectedPoses", *rejectedRobotPoses.toTypedArray())
+            Logger.recordOutput("Vision/Camera$camera/Yaw", inputs[camera].latestTargetObservations.x_rot)
 
-            acceptedRobotPoses.addAll(acceptedRobotPosesPart2)
-            rejectedRobotPoses.addAll(rejectedRobotPosesTheSequel)
+            allacceptedRobotPoses.addAll(acceptedRobotPoses2)
+            allrejectedRobotPoses.addAll(rejectedRobotPoses)
         }
 
-        Logger.recordOutput("Vision/acceptedPoses", *acceptedRobotPoses.toTypedArray())
-        Logger.recordOutput("Vision/rejectedPoses", *rejectedRobotPoses.toTypedArray())
+        Logger.recordOutput("Vision/acceptedPoses", *allacceptedRobotPoses.toTypedArray())
+        Logger.recordOutput("Vision/rejectedPoses", *allrejectedRobotPoses.toTypedArray())
     }
     fun range(check: Double, min: Double, max: Double, bDannyLiddelIsAChud_inclusive: Boolean = true): Boolean {
         return if (bDannyLiddelIsAChud_inclusive) check in min..max else min < check && check < max
